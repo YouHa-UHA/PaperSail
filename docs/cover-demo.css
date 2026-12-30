@@ -1,0 +1,122 @@
+#covers {
+  background-color: #f5efe6;
+  color: var(--ink);
+  padding-block: clamp(56px, 7vw, 106px);
+}
+#covers .cover-layout {
+  --cover-aspect: 2.35;
+  width: min(88vw, 1240px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr);
+  grid-template-areas: "title intro" "landscape square";
+  gap: clamp(28px, 3.3vw, 50px) clamp(20px, 2.1vw, 34px);
+  align-items: end;
+}
+#covers .cover-heading { grid-area: title; }
+#covers .cover-folio {
+  margin: 0 0 1.15em;
+  font: 500 15px/1.45 var(--sans);
+  letter-spacing: .13em;
+  color: var(--rust);
+}
+#covers h2 {
+  margin: 0;
+  font: 700 clamp(34px, 4.8vw, 72px)/1.23 var(--serif);
+  letter-spacing: .02em;
+}
+#covers .cover-instructions { grid-area: intro; }
+#cover-hint {
+  margin: 0;
+  color: var(--ink);
+  font: 400 clamp(15px, 1.22vw, 18px)/1.8 var(--sans);
+  text-wrap: pretty;
+}
+#covers .cover-instructions a,
+#covers .cover-reset {
+  color: var(--teal);
+  font: 500 15px/1.5 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  text-decoration-thickness: 1px;
+}
+#covers .cover-instructions a { display: inline-block; margin-top: .75em; }
+#covers .cover-reset { padding: 10px 0 10px 16px; cursor: pointer; }
+#covers .cover-instructions a:hover,
+#covers .cover-reset:hover { text-decoration-thickness: 2px; }
+#covers figure { margin: 0; align-self: start; }
+#covers .cover-source { grid-area: landscape; }
+#covers .cover-result { grid-area: square; }
+#covers figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-top: 6px;
+  font: 600 clamp(16px, 1.24vw, 19px)/1.5 var(--serif);
+  letter-spacing: .05em;
+}
+#covers figcaption small {
+  margin-left: .45em;
+  font: 400 14px/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: #5e605b;
+  letter-spacing: .02em;
+}
+#covers .cover-track,
+#covers .cover-square {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #e9e3df;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#covers .cover-track {
+  aspect-ratio: var(--cover-aspect);
+  touch-action: pan-y pinch-zoom;
+  cursor: ew-resize;
+}
+#covers .cover-track:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+#covers .cover-square { aspect-ratio: 1; }
+#covers .cover-track img,
+#covers .cover-square img {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  pointer-events: none;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+#covers .cover-frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(100% / var(--cover-aspect));
+  left: calc((100% - 100% / var(--cover-aspect)) * var(--cover-x));
+  pointer-events: none;
+  border: 2px solid white;
+  box-shadow: 0 0 0 100vmax rgb(9 24 51 / 26%), inset 0 0 0 1px rgb(9 24 51 / 12%);
+}
+/* Match the panorama's scale and translate its exact selected fraction. */
+#covers .cover-square img {
+  width: calc(100% * var(--cover-aspect));
+  transform: translateX(calc((100% / var(--cover-aspect) - 100%) * var(--cover-x)));
+}
+@media (max-width: 740px) {
+  #covers .cover-layout {
+    grid-template-areas: "title title" "landscape landscape" "square intro";
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  #covers .cover-instructions { margin-top: .2em; }
+  #cover-hint { font-size: 15px; line-height: 1.65; }
+  #covers .cover-folio { font-size: 14px; margin-bottom: .9em; }
+  #covers h2 { font-size: clamp(28px, 9vw, 48px); }
+  #covers figcaption { margin-top: 2px; }
+  #covers .cover-instructions a { font-size: 14px; }
+}
