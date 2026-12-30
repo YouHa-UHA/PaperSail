@@ -111,7 +111,7 @@ Compare the result with the original in PaperSail before you accept it.
 
 **Access**　The selection tells the tool where to work. Once connected, it can access your entire local library and may send material to its model provider. Only connect tools you trust.
 
-[Connection guide](docs/ai.md)　·　[Editor skill](skills/papersail-editor/SKILL.md)　·　[CLI reference](skills/papersail-editor/references/cli.md)
+[Connection guide](docs/ai.md)&nbsp;· [Editor skill](skills/papersail-editor/SKILL.md)&nbsp;· [CLI reference](skills/papersail-editor/references/cli.md)
 
 ## Working with the source
 
@@ -127,8 +127,8 @@ npm test
 
 This builds the editor and runs unit and CLI tests. To package the desktop app, follow the guide for your platform.
 
-**Build**　[Windows x64](docs/windows.md)　·　[macOS arm64](docs/build.md)　·　[Architecture](docs/architecture.md)<br>
-**Contribute**　[Contributor guide](CONTRIBUTING.md)　·　[Testing](docs/testing.md)　·　[Cross-platform maintenance](docs/maintaining.md)
+**Build**　[Windows x64](docs/windows.md)&nbsp;· [macOS arm64](docs/build.md)&nbsp;· [Architecture](docs/architecture.md)<br>
+**Contribute**　[Contributor guide](CONTRIBUTING.md)&nbsp;· [Testing](docs/testing.md)&nbsp;· [Cross-platform maintenance](docs/maintaining.md)
 
 When reporting a bug, include the OS and PaperSail versions, steps to reproduce and expected behavior. Use a sample post where possible. Keep private drafts, login QR codes and admin URLs out of public reports. [Report a security issue privately](SECURITY.md)
 
@@ -140,4 +140,4 @@ When reporting a bug, include the OS and PaperSail versions, steps to reproduce 
 
 You retain the rights to your own work.
 
-<sub>[Changelog](CHANGELOG.md)　·　[Updates](docs/updates.md)　·　[Local data and security](SECURITY.md)　·　[Notice](NOTICE)　·　[Third-party credits](THIRD_PARTY_NOTICES.md)</sub>
+<sub>[Changelog](CHANGELOG.md)&nbsp;· [Updates](docs/updates.md)&nbsp;· [Local data and security](SECURITY.md)&nbsp;· [Notice](NOTICE)&nbsp;· [Third-party credits](THIRD_PARTY_NOTICES.md)</sub>

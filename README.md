@@ -109,7 +109,7 @@
 
 **连接权限**　选区指明这次改哪里。授权后，工具可访问整个本机稿件库，也可能将内容传给模型服务。请只连接可信工具。
 
-[连接指南](docs/ai.md)　·　[编辑器技能包](skills/papersail-editor/SKILL.md)　·　[命令行参考](skills/papersail-editor/references/cli.md)
+[连接指南](docs/ai.md)&nbsp;· [编辑器技能包](skills/papersail-editor/SKILL.md)&nbsp;· [命令行参考](skills/papersail-editor/references/cli.md)
 
 ## 从源码开始
 
@@ -125,8 +125,8 @@ npm test
 
 这一步会构建编辑器并运行单元测试和命令行测试。要生成桌面应用，继续阅读相应平台的构建说明。
 
-**构建**　[Windows x64](docs/windows.md)　·　[macOS arm64](docs/build.md)　·　[工程地图](docs/architecture.md)<br>
-**参与**　[贡献指南](CONTRIBUTING.md)　·　[测试清单](docs/testing.md)　·　[双端维护约定](docs/maintaining.md)
+**构建**　[Windows x64](docs/windows.md)&nbsp;· [macOS arm64](docs/build.md)&nbsp;· [工程地图](docs/architecture.md)<br>
+**参与**　[贡献指南](CONTRIBUTING.md)&nbsp;· [测试清单](docs/testing.md)&nbsp;· [双端维护约定](docs/maintaining.md)
 
 反馈问题时，请注明系统和纸帆版本、复现步骤与预期。请用样稿代替真实稿件，隐去二维码和后台链接。[私下报告安全问题](SECURITY.md)
 
@@ -138,4 +138,4 @@ npm test
 
 使用纸帆不会改变你自己作品的权利归属。
 
-<sub>[版本记录](CHANGELOG.md)　·　[检查更新](docs/updates.md)　·　[本地资料与安全](SECURITY.md)　·　[项目声明](NOTICE)　·　[第三方声明](THIRD_PARTY_NOTICES.md)</sub>
+<sub>[版本记录](CHANGELOG.md)&nbsp;· [检查更新](docs/updates.md)&nbsp;· [本地资料与安全](SECURITY.md)&nbsp;· [项目声明](NOTICE)&nbsp;· [第三方声明](THIRD_PARTY_NOTICES.md)</sub>
