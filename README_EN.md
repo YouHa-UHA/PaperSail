@@ -36,7 +36,7 @@ In the fourth issue of [*After Work*](https://youha-uha.github.io/PaperSail/read
   </picture></a>
 </p>
 
-Click the brush next to the first heading, “An invisible path.” Try a rule on the left. The paragraphs above and below stay in view, so you can judge the spacing as you work.
+Click the brush next to the first heading, “An invisible path.” Try centering it between two short rules. The paragraphs above and below stay in view, so you can judge the spacing as you work.
 
 Keep the change here, or apply it to other headings at the same level. Scroll down to “Seven seconds of silence” to see how it reads. Individual overrides are preserved by default.
 
