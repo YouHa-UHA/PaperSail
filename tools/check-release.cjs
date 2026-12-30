@@ -31,6 +31,14 @@ function inspect(name){
   assert.ok(stat.isFile()&&stat.size<25*1024**2,'Check file '+name);
   count++;
   if(/\.(?:png|jpe?g|gif|icns|ico)$/i.test(name))return;
+  if(name.startsWith('docs/media/product/') && name.endsWith('.webp')){
+    const image=fs.readFileSync(full);
+    assert.ok(image.length>=20 && image.toString('latin1',0,4)==='RIFF' &&
+      image.readUInt32LE(4)===image.length-8 && image.toString('latin1',8,12)==='WEBP' &&
+      ['VP8 ','VP8L','VP8X'].includes(image.toString('latin1',12,16)),
+      'Invalid WebP header '+name);
+    return;
+  }
   const raw=read(name);assert.ok(!raw.includes('\x00'),'Unknown binary '+name);
   const text=name==='tests/workbench3.cjs'?raw.replace('/Users'+'/private/Pictures/test.jpg','fixture.jpg'):raw;
   const forbidden=/(?:\/(?:Users|home)\/[^\s/]+\/|[A-Z]:\\Users\\|(?:sk-|ghp_|github_pat_|xoxb-)[\w-]{24,}|-----BEGIN [\w ]*PRIVATE KEY-----|(?:app_secret|access_token|refresh_token)\s*[:=]\s*["'][a-zA-Z0-9_.-]{16,}|\b(?:feishu|larksuite)\.(?:cn|com)\b)/i;

@@ -1,16 +1,16 @@
 #covers {
   background-color: #f5efe6;
   color: var(--ink);
-  padding-block: clamp(56px, 7vw, 106px);
+  padding-block: clamp(56px, 7vw, 95px);
 }
 #covers .cover-layout {
   --cover-aspect: 2.35;
-  width: min(88vw, 1240px);
+  width: min(88vw, var(--content-width));
   margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr);
   grid-template-areas: "title intro" "landscape square";
-  gap: clamp(28px, 3.3vw, 50px) clamp(20px, 2.1vw, 34px);
+  gap: clamp(28px, 3.3vw, 45px) clamp(20px, 2.1vw, 31px);
   align-items: end;
 }
 #covers .cover-heading { grid-area: title; }
@@ -22,14 +22,14 @@
 }
 #covers h2 {
   margin: 0;
-  font: 700 clamp(34px, 4.8vw, 72px)/1.23 var(--serif);
+  font: 700 min(4.8vw, clamp(46.1px, 4.18vw, 56px))/1.23 var(--serif);
   letter-spacing: .02em;
 }
 #covers .cover-instructions { grid-area: intro; }
 #cover-hint {
   margin: 0;
   color: var(--ink);
-  font: 400 clamp(15px, 1.22vw, 18px)/1.8 var(--sans);
+  font: 400 clamp(15px, 1.22vw, 16.5px)/1.8 var(--sans);
   text-wrap: pretty;
 }
 #covers .cover-instructions a,
@@ -53,7 +53,7 @@
   justify-content: space-between;
   min-height: 44px;
   margin-top: 6px;
-  font: 600 clamp(16px, 1.24vw, 19px)/1.5 var(--serif);
+  font: 600 clamp(16px, 1.24vw, 17px)/1.5 var(--serif);
   letter-spacing: .05em;
 }
 #covers figcaption small {

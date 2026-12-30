@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1b33">
+  <meta name="description" content="翻阅纸帆的六篇图文样稿，查看题头、引文与封面取景手记，下载喜欢的版式。">
+  <title>纸帆样刊 · PaperSail</title>
+  <link rel="icon" href="media/showcase/icon.png">
+  <link rel="stylesheet" href="glyphs.css?v=ea312a6f14">
+  <link rel="stylesheet" href="showcase.css?v=18c6db0c94">
+  <link rel="stylesheet" href="journal.css">
+  <script defer src="journal.js"></script>
+</head>
+<body>
+<a class="skip" href="#read">跳至样刊</a>
+<main>
+  <section id="top" class="journal" aria-label="纸帆样刊">
+    <header class="mast">
+      <h1>
+        <a href="index.html" class="identity" aria-label="返回纸帆首页"><img src="media/showcase/icon.png" alt="" width="48" height="48">纸帆<span>PaperSail</span></a>
+        <span class="edition">样刊</span>
+      </h1>
+      <nav aria-label="纸帆首页">
+        <a href="index.html#samples"><span>全部</span>样稿</a>
+        <a href="index.html#type"><span>在线</span>试排</a>
+        <a href="index.html#get">下载<span>纸帆</span> <i class="i ArrowDown"></i></a>
+      </nav>
+    </header>
+    <div class="reader" role="region" aria-roledescription="样刊轮播" aria-label="六篇样稿，左右方向键可翻页" tabindex="0">
+      <div class="folio" id="issue">
+        <a id="read" class="spread" href="reading/last-ferry.html" aria-label="阅读《下班以后》全文">
+          <img id="painting" fetchpriority="high" width="1653" height="951" src="media/edition/last-ferry.jpg" alt="">
+          <div class="letterpress" aria-live="polite" aria-atomic="true">
+            <p id="folioTag">下班以后　 /　 第四期</p>
+            <h2 id="folioTitle">最后一班<br>船的声音</h2>
+            <blockquote id="folioQuote">那只旧录音笔里，<br>有一条可以闭着眼睛走完的回家路。</blockquote>
+          </div>
+          <div class="pages"><span>01</span><span>单栏阅读 <i class="i ArrowRight"></i></span></div>
+        </a>
+        <nav class="annotations" aria-label="查看这一页的排版" id="notes" hidden>
+          <a href="index.html#type" class="note n-title"><span>题头</span></a>
+          <a href="index.html#pause" class="note n-quote"><span>引文</span></a>
+          <a href="index.html#covers" class="note n-art"><span>取景</span></a>
+        </nav>
+        <a href="index.html#type" class="mobile-try"><span>在原文中试排</span> <i class="i ArrowRight"></i></a>
+        <aside class="margin-slip" id="slip" aria-label="排版手记" hidden>
+          <button type="button" id="closeSlip" aria-label="收起手记">×</button>
+          <p class="folio-tag" id="slipLabel"></p>
+          <p id="slipText" aria-live="polite"></p>
+          <a id="slipRead" href="reading/coast.html">读这篇样稿 <i class="i ArrowRight"></i></a>
+        </aside>
+      </div>
+      <div class="controls">
+        <div class="modes" role="group" aria-label="批注显示">
+          <button aria-pressed="true" aria-controls="notes" id="clean">成稿</button><span aria-hidden="true">/</span><button aria-pressed="false" id="annotated" aria-controls="notes">看排版</button>
+        </div>
+        <div class="pager">
+          <button aria-label="上一篇" id="prev"><i class="i ArrowLeft"></i></button>
+          <span id="count">01 / 06</span>
+          <button aria-label="下一篇" id="next"><i class="i ArrowRight"></i></button>
+        </div>
+        <a id="take" class="take" href="reading/last-ferry.html#style"><span>用这篇的版式</span><i class="i Download"></i></a>
+      </div>
+      <p id="takeTip" role="status" class="take-tip" hidden></p>
+      <div id="contents" role="group" aria-label="选择篇目"></div>
+    </div>
+  </section>
+</main>
+<script id="sampleStyles" type="application/json">{
+  "annual": "{\n  \"format\": \"papersail.style/1\",\n  \"name\": \"这一年，我们在岛上\",\n  \"style\": {\n    \"theme\": \"event\",\n    \"color\": \"#116859\",\n    \"size\": 16,\n    \"line\": 1.85,\n    \"gap\": 16,\n    \"inset\": 12,\n    \"indent\": true,\n    \"face\": \"sans\",\n    \"classes\": {\n      \"h2\": {\n        \"rule\": \"side\",\n        \"size\": 21\n      },\n      \"h3\": {\n        \"rule\": \"plain\",\n        \"tracking\": 1\n      },\n      \"quote\": {\n        \"rule\": \"tint\"\n      },\n      \"image\": {\n        \"radius\": 10\n      }\n    }\n  }\n}\n",
+  "coast": "{\n  \"format\": \"papersail.style/1\",\n  \"name\": \"海岸观察课\",\n  \"style\": {\n    \"theme\": \"classic\",\n    \"color\": \"#245e83\",\n    \"size\": 16,\n    \"line\": 1.85,\n    \"gap\": 14,\n    \"inset\": 12,\n    \"indent\": true\n  }\n}\n",
+  "invitation": "{\n  \"format\": \"papersail.style/1\",\n  \"name\": \"一封邀请函\",\n  \"style\": {\n    \"theme\": \"essay\",\n    \"color\": \"#365C56\",\n    \"size\": 17,\n    \"line\": 2.1,\n    \"gap\": 18,\n    \"inset\": 20,\n    \"indent\": false,\n    \"face\": \"song\",\n    \"classes\": {\n      \"h2\": {\n        \"rule\": \"plain\",\n        \"face\": \"song\",\n        \"weight\": 600,\n        \"size\": 21\n      },\n      \"quote\": {\n        \"face\": \"song\",\n        \"rule\": \"side\",\n        \"size\": 16\n      }\n    }\n  }\n}\n",
+  "island": "{\n  \"format\": \"papersail.style/1\",\n  \"name\": \"岛屿手记\",\n  \"style\": {\n    \"theme\": \"event\",\n    \"color\": \"#9A482F\",\n    \"size\": 16,\n    \"line\": 1.85,\n    \"gap\": 16,\n    \"inset\": 12,\n    \"indent\": false,\n    \"face\": \"sans\",\n    \"classes\": {\n      \"h2\": {\n        \"rule\": \"side\",\n        \"weight\": 600,\n        \"before\": 22,\n        \"size\": 20\n      },\n      \"image\": {\n        \"gap\": 8,\n        \"radius\": 3\n      },\n      \"quote\": {\n        \"rule\": \"plain\",\n        \"face\": \"song\",\n        \"size\": 18\n      }\n    }\n  }\n}\n",
+  "last-ferry": "{\n  \"format\": \"papersail.style/1\",\n  \"name\": \"下班以后\",\n  \"style\": {\n    \"theme\": \"essay\",\n    \"color\": \"#9A4D36\",\n    \"size\": 17,\n    \"line\": 2,\n    \"gap\": 18,\n    \"inset\": 16,\n    \"indent\": true,\n    \"face\": \"song\",\n    \"classes\": {\n      \"h2\": {\n        \"rule\": \"framed\",\n        \"tracking\": 3,\n        \"size\": 22\n      },\n      \"quote\": {\n        \"rule\": \"plain\",\n        \"tracking\": 1,\n        \"size\": 19\n      },\n      \"image\": {\n        \"width\": 94\n      }\n    }\n  }\n}\n",
+  "lecture": "{\n  \"format\": \"papersail.style/1\",\n  \"name\": \"潮汐与城市\",\n  \"style\": {\n    \"theme\": \"classic\",\n    \"color\": \"#127660\",\n    \"size\": 16,\n    \"line\": 1.85,\n    \"gap\": 14,\n    \"inset\": 12,\n    \"indent\": true\n  }\n}\n"
+}</script>
+</body>
+</html>

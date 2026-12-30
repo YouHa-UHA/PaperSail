@@ -11,7 +11,7 @@
       </div>
       <div class="cover-instructions">
         <p id="cover-hint">左右拖动白框，给方形封面取景。横版里的那片水面，照旧留着。</p>
-        <a href="media/showcase/covers.png">查看封面设计器</a>
+        <a href="media/product/covers.webp">查看封面设计器</a>
       </div>
       <figure class="cover-source">
         <div class="cover-track" role="slider" tabindex="0"

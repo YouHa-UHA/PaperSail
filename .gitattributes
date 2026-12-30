@@ -9,5 +9,6 @@ desktop/papersail text eol=lf
 *.jpg binary
 *.jpeg binary
 *.gif binary
+*.webp binary
 *.icns binary
 *.ico binary
