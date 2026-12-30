@@ -145,6 +145,12 @@
   fold.onlostpointercapture=fold.onpointercancel=e=>{if(e.pointerId===pull?.id)rest();};
   fold.onclick=e=>{if(!e.detail||!suppress)open(e);};
   el('unfold').onclick=open;
+  // A link to the foldout should arrive at the first spread, ready to read.
+  if (location.hash === '#fold') window.addEventListener('load', () => {
+    if (location.hash !== '#fold' || document.querySelector('dialog[open]')) return;
+    fold.scrollIntoView({block:'center',behavior:'instant'});
+    fold.click();
+  }, {once:true});
   el('refold').onclick=close;
   album.oncancel=e=>{e.preventDefault();close();};
 

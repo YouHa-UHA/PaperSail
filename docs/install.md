@@ -1,6 +1,6 @@
 # 下载和安装纸帆
 
-在 [纸帆的 GitHub 发布页](https://github.com/YouHa-UHA/PaperSail/releases) 找到标有 **Latest** 的版本，展开 **Assets**。第一次安装只需下载适合这台电脑的一个文件。
+在[纸帆官网](https://youha-uha.github.io/PaperSail/#get)或[项目首页](../README.md)选择这台电脑对应的平台，点击即可下载安装包。要核对文件摘要或查看版本说明，请到 [GitHub 发布记录](https://github.com/YouHa-UHA/PaperSail/releases)。
 
 | 电脑 | 3.0.0 对应的文件 | 安装前请留意 |
 | --- | --- | --- |

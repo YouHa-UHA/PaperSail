@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c1b33">
-  <meta name="description" content="翻阅纸帆的六篇图文样稿，查看题头、引文与封面取景手记，下载喜欢的版式。">
+  <meta name="description" content="翻阅六篇公众号推文样稿，读一读栏目题头、引文留白和封面取景的排版手记。喜欢的版式可以下载到纸帆，留给下一期用。">
   <title>纸帆样刊 · PaperSail</title>
   <link rel="icon" href="media/showcase/icon.png">
   <link rel="stylesheet" href="glyphs.css?v=ea312a6f14">
   <link rel="stylesheet" href="showcase.css?v=18c6db0c94">
   <link rel="stylesheet" href="journal.css">
   <script defer src="journal.js"></script>
+  <link rel="stylesheet" href="downloads.css?v=60f263880b">
+  <script defer src="downloads.js?v=60a40f00c0"></script>
 </head>
 <body>
 <a class="skip" href="#read">跳至样刊</a>
@@ -67,6 +69,13 @@
     </div>
   </section>
 </main>
+<template id="download-list">
+  <!-- papersail:packages -->
+  <a href="https://github.com/YouHa-UHA/PaperSail/releases/download/v3.0.0/PaperSail-3.0.0-Setup-x64.exe" data-version="3.0.0" data-platform="win32-x64" data-bytes="192701952"><b>Windows 11</b><span>x64 · EXE</span><i class="i Download"></i></a>
+  <a href="https://github.com/YouHa-UHA/PaperSail/releases/download/v3.0.0/PaperSail-3.0.0-Mac-arm64.zip" data-version="3.0.0" data-platform="darwin-arm64" data-bytes="153958411"><b>macOS 13 及以上</b><span>Apple 芯片 · ZIP</span><i class="i Download"></i></a>
+  <p>Windows 安装程序未签名，Mac 版未经 Apple 公证。首次打开可能被系统拦截。请先阅读<a href="https://github.com/YouHa-UHA/PaperSail/blob/main/docs/install.md">安装与校验</a>。</p>
+  <!-- /papersail:packages -->
+</template>
 <script id="sampleStyles" type="application/json">{
   "annual": "{\n  \"format\": \"papersail.style/1\",\n  \"name\": \"这一年，我们在岛上\",\n  \"style\": {\n    \"theme\": \"event\",\n    \"color\": \"#116859\",\n    \"size\": 16,\n    \"line\": 1.85,\n    \"gap\": 16,\n    \"inset\": 12,\n    \"indent\": true,\n    \"face\": \"sans\",\n    \"classes\": {\n      \"h2\": {\n        \"rule\": \"side\",\n        \"size\": 21\n      },\n      \"h3\": {\n        \"rule\": \"plain\",\n        \"tracking\": 1\n      },\n      \"quote\": {\n        \"rule\": \"tint\"\n      },\n      \"image\": {\n        \"radius\": 10\n      }\n    }\n  }\n}\n",
   "coast": "{\n  \"format\": \"papersail.style/1\",\n  \"name\": \"海岸观察课\",\n  \"style\": {\n    \"theme\": \"classic\",\n    \"color\": \"#245e83\",\n    \"size\": 16,\n    \"line\": 1.85,\n    \"gap\": 14,\n    \"inset\": 12,\n    \"indent\": true\n  }\n}\n",

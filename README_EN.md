@@ -7,126 +7,137 @@
   </picture></a>
 </p>
 
+**PaperSail** is an open-source desktop editor for WeChat Official Accounts. Your drafts stay on your computer. Write a post, lay it out and design both covers without signing in. When you’re ready, open WeChat to preview it.
+
+<!-- papersail:packages -->
+<p align="center"><strong>Download PaperSail　3.0.0</strong></p>
 <p align="center">
-  <a href="https://github.com/YouHa-UHA/PaperSail/releases/latest"><img src="docs/media/github/download-en.png" width="129" align="middle" alt="Download PaperSail"></a>
-  <a href="https://youha-uha.github.io/PaperSail/#type"><img src="docs/media/github/try-en.png" width="120" align="middle" alt="Try a heading style online"></a>
-  &nbsp;<a href="docs/start.md">Quick&nbsp;start</a>&nbsp;·&nbsp;<a href="README.md" lang="zh-CN">中文</a>
+  <a href="https://github.com/YouHa-UHA/PaperSail/releases/download/v3.0.0/PaperSail-3.0.0-Setup-x64.exe"><img src="docs/media/github/win-x64.png" width="164" align="middle" alt="Download PaperSail · Windows 11 x64 · EXE"></a>
+  <a href="https://github.com/YouHa-UHA/PaperSail/releases/download/v3.0.0/PaperSail-3.0.0-Mac-arm64.zip"><img src="docs/media/github/mac-arm-en.png" width="164" align="middle" alt="Download PaperSail · macOS 13+ · Apple silicon · ZIP"></a>
+</p>
+<p align="center"><sub>Windows installer unsigned · Mac app not notarized (macOS 13+). <a href="docs/install.md">Installation guide</a></sub></p>
+<!-- /papersail:packages -->
+
+<p align="center">
+  <strong><a href="https://youha-uha.github.io/PaperSail/">Website</a></strong> &nbsp;·&nbsp; <a href="https://youha-uha.github.io/PaperSail/#type">Try it online</a> &nbsp;·&nbsp; <a href="docs/start.md">Guide</a> &nbsp;·&nbsp; <a href="README.md" lang="zh-CN">中文</a>
 </p>
 
-<p align="center"><sub>Windows 11 x64　·　macOS 13 or later on Apple Silicon<br>The 3.0.0 Windows installer is unsigned. The Mac app is not notarized. <a href="docs/install.md">Installation and file checks</a></sub></p>
+<p align="center"><sub>The app, guides and sample posts are in Simplified Chinese.</sub></p>
 
-<p align="center"><img width="100%" alt="✦" src="docs/media/github/divider.png"></p>
+<p align="center"><picture><img width="100%" alt="" src="docs/media/github/divider.png"></picture></p>
 
-## Read a magazine long enough and sometimes the heading alone tells you which column you’ve turned to.
+## Start with a sample post
 
-We had that sense of recognition in mind when we made PaperSail.
+On first launch, open **更多示例** and choose *After Work* (下班以后). This issue follows Cheng Wan, a ticket seller at the ferry landing. On her pocket recorder you can hear the whole walk home.
 
-**PaperSail** is a desktop editor for WeChat Official Accounts. Your drafts stay on your computer. You can write and design offline without an account. The interface, samples and linked guides are in Simplified Chinese.
-
-In the fourth issue of [*After Work*](https://youha-uha.github.io/PaperSail/reading/last-ferry.html), we meet Cheng Wan, a ticket clerk at the ferry terminal. On her old recorder, you can hear the whole walk home.
+Your changes go into a personal copy. You can try layouts, make covers and export a draft offline. To work with your own text and photos, start a new post.
 
 ### <picture><source media="(max-width: 560px)" srcset="docs/media/github/part-01-mobile-en.png"><img src="docs/media/github/part-01-en.png" width="100%" alt="01　Headings in context"></picture>
 
 <p>
-  <a href="https://youha-uha.github.io/PaperSail/#type"><picture>
-    <source media="(max-width: 560px) and (prefers-reduced-motion: reduce)" srcset="docs/media/showcase/bookends-mobile.jpg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/showcase/bookends-detail.jpg">
-    <source media="(max-width: 560px)" srcset="docs/media/github/trial-mobile.gif">
-    <img src="docs/media/github/trial.gif" width="100%" alt="A preview of three heading treatments. The last one, with short lines on either side, carries over to the next section. Try it online.">
-  </picture></a>
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 560px)" srcset="docs/media/showcase/bookends-mobile.jpg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/showcase/bookends-detail.jpg">
+  <source media="(max-width: 560px)" srcset="docs/media/github/trial-mobile.gif">
+  <img src="docs/media/github/trial.gif" width="100%" alt="In the desktop editor, the author tries several heading styles and applies the centered one to a second section of After Work.">
+</picture>
 </p>
 
-Click the brush next to the first heading, “An invisible path.” Try centering it between two short rules. The paragraphs above and below stay in view, so you can judge the spacing as you work.
+Click the brush beside the first heading, *An Invisible Path*. As you try each style, notice how much space it leaves between the quotation above and the first paragraph below.
 
-Keep the change here, or apply it to other headings at the same level. Scroll down to “Seven seconds of silence” to see how it reads. Individual overrides are preserved by default.
-
-[Try the paragraph spacing](https://youha-uha.github.io/PaperSail/#pause)　·　[Full workspace](docs/media/showcase/workbench.jpg)　·　[Step-by-step guide](docs/start.md)
+- **One heading**　Use <kbd>↑</kbd> <kbd>↓</kbd> to browse, <kbd>Enter</kbd> to apply or <kbd>Esc</kbd> to cancel.
+- **All headings at this level**　Select **用于同级标题** to carry the style over to *Seven Seconds of Silence* in the next section.
+- **The whole post**　Hold **看原稿** to compare the new layout with the original. Select **保留手调** to keep your manual adjustments.
 
 ### <picture><source media="(max-width: 560px)" srcset="docs/media/github/part-02-mobile-en.png"><img src="docs/media/github/part-02-en.png" width="100%" alt="02　Two crops for one story"></picture>
 
 <p>
-  <a href="https://youha-uha.github.io/PaperSail/#covers"><picture>
-    <source media="(max-width: 560px)" srcset="docs/media/github/pair-mobile.jpg">
-    <img src="docs/media/github/pair.jpg" width="100%" alt="The same boat in a wide 2.35:1 cover and a square cover.">
-  </picture></a>
+<picture>
+  <source media="(max-width: 560px)" srcset="docs/media/github/pair-mobile.jpg">
+  <img src="docs/media/github/pair.jpg" width="100%" alt="The wide cover shows the houses on the left bank. The square cover shifts right to keep the boat in view and sets the title on two lines.">
+</picture>
 </p>
 
-The boat sits near the right edge. Move the square crop to keep the sail in frame. The wide cover still has room for that stretch of open water.
+Open **封面与摘要** to frame each cover separately. The boat sits so far to the right that a square cut from the middle would leave it out.
 
-The short cover title fits on one line in the wide crop and breaks across two in the square. The article keeps its original title.
-
-[Cover designer](docs/media/showcase/covers.png)　·　[Wide cover](docs/media/showcase/ferry-wide.jpg)　·　[Square cover](docs/media/showcase/ferry-square.jpg)
+**Wide**　<sub>2.35 ∶ 1</sub>　Keep the houses on the left bank and the stretch of open water. The title fits on one line.<br>
+**Square**　<sub>1 ∶ 1</sub>　Shift the frame to the right and break the title over two lines. The wide cover stays as it was.
 
 ### <picture><source media="(max-width: 560px)" srcset="docs/media/github/part-03-mobile-en.png"><img src="docs/media/github/part-03-en.png" width="100%" alt="03　The next issue of After Work"></picture>
 
+> Read a magazine long enough and you can tell which column you’ve turned to just by the heading.<br>
+> We had that sense of recognition in mind when we made PaperSail.
+
+Find issue four in the library. Choose **用这篇的设计** to reuse its layout and check **保留栏目题头** to keep the column heading.
+
 <p>
-  <a href="https://youha-uha.github.io/PaperSail/#series"><picture>
-    <source media="(max-width: 560px)" srcset="docs/media/github/series-mobile.png">
-    <img src="docs/media/github/series.jpg" width="100%" alt="Issue four and a fresh draft with the same brick-red masthead.">
-  </picture></a>
+<picture>
+  <source media="(max-width: 560px)" srcset="docs/media/github/series-mobile.png">
+  <img src="docs/media/github/series.jpg" width="100%" alt="Issue four and the new draft. The new draft keeps the brick-red column heading and leaves the title, issue number and body blank.">
+</picture>
 </p>
 
-Find issue four in the library, choose “Use this design” and keep the column masthead.
+The new draft opens with *After Work* at the top. The title and issue number are blank. Cheng Wan’s story and the photographs of the ferry landing stay in issue four.
 
-The new draft opens with *After Work* at the top. Cheng Wan’s story, the photographs and the sailboat stay in issue four.
-
-You can also keep just a passage, such as the author bio at the foot of each piece. Save it as a component, then swap in a new photograph and text next time.
+To reuse just the author bio at the end of a post, select it and choose **插入 → 存为组件**. Next time, open **我的组件** and replace the name and portrait.
 
 ### <picture><source media="(max-width: 560px)" srcset="docs/media/github/part-04-mobile-en.png"><img src="docs/media/github/part-04-en.png" width="100%" alt="04　A final look in WeChat"></picture>
 
-Open WeChat in the built-in browser and sign in. Check the account and the destination article before confirming. PaperSail will upload the images and try to fill in the editor.
+PaperSail has a built-in browser. You won’t need a separate extension. Sign in to WeChat when you’re ready to transfer your post.
 
-Save the draft in WeChat, reopen it and check the images, covers and interactions on your phone. You publish the article yourself in WeChat. [Compatibility notes](docs/limits.md)
+1. Choose **带本稿去微信** and start a blank article. Check the account and the destination.
+2. Once you confirm, PaperSail uploads the images and attempts to fill in the article. If you opened an existing draft, check the overwrite prompt carefully.
+3. Save the draft in WeChat, close the editor and reopen it from the drafts folder. Check both covers, images and interactions on your phone.
 
-### <picture><source media="(max-width: 560px)" srcset="docs/media/github/part-05-mobile-en.png"><img src="docs/media/github/part-05-en.png" width="100%" alt="05　The sample shelf"></picture>
+WeChat may change some formatting when it saves. Check the phone preview before publishing the post yourself in WeChat. [Compatibility notes&nbsp;↗](docs/limits.md)
 
-<p align="center">
-  <a href="https://youha-uha.github.io/PaperSail/reading/last-ferry.html"><img width="32%" src="docs/media/showcase/issue-last-ferry.jpg" alt="Profile · After Work"></a>
-  <a href="https://youha-uha.github.io/PaperSail/reading/coast.html"><img width="32%" src="docs/media/showcase/issue-coast.jpg" alt="Event · A Day on the Coast"></a>
-  <a href="https://youha-uha.github.io/PaperSail/reading/island.html"><img width="32%" src="docs/media/showcase/issue-island.jpg" alt="Photo essay · Island Notes"></a><br>
-  <a href="https://youha-uha.github.io/PaperSail/reading/annual.html"><img width="32%" src="docs/media/showcase/issue-annual.jpg" alt="Year in review · A Year on the Island"></a>
-  <a href="https://youha-uha.github.io/PaperSail/reading/lecture.html"><img width="32%" src="docs/media/showcase/issue-lecture.jpg" alt="Lecture · Tides and the City"></a>
-  <a href="https://youha-uha.github.io/PaperSail/reading/invitation.html"><img width="32%" src="docs/media/showcase/issue-invitation.jpg" alt="Book club · An Invitation"></a>
-</p>
+## Sharing a draft or layout
 
-Open any cover to read the article. A style file is available at the end of each one. Use the library’s “Import style” option to try it with your own writing.
+Choose **导出稿件包** in the library. You can pass a post between Windows and macOS and keep editing it.
 
-[Browse all samples](https://youha-uha.github.io/PaperSail/#samples)　·　[Download individual styles](examples/README.md)
+- **Hand off a draft**　Choose **给同事接着改** for a copy with the article, applied covers and media in use. The next editor opens it with **打开稿件包**.
+- **Keep a backup**　A full backup also includes unused media from this draft. Both kinds of packages can include original photographs beyond the visible crop. Check before sharing.
+- **Share the layout alone**　A `.style.json` file carries design settings such as type, color and spacing. Your text and images stay on your computer.
 
-## Ask an assistant to style a quote
+This repository includes [six ready-to-use layouts](examples/README.md). Download one and choose **导入版式试排** in your library. You can also [read the sample posts](https://youha-uha.github.io/PaperSail/journal.html) or [unfold the island map](https://youha-uha.github.io/PaperSail/#fold) on the website.
 
-You can work entirely on your own or [connect an AI tool](docs/ai.md) through MCP or the local CLI. Select a quotation and try this request.
+## Connecting AI tools
 
-> Keep the quote verbatim. Set it one size smaller than the body text and leave a line above and below it. Show me a preview first.
+Open **AI 连接**, choose your tool and follow the setup instructions. PaperSail provides an MCP server, a local CLI and an editor skill. Try selecting a quotation and giving your tool this request.
 
-Read it in context before deciding whether to keep it.
+> Keep the wording. Set the quote one size smaller than the body text and leave 18&nbsp;px below it. Show me a preview first.
 
-**Access**　A selection describes the task. An authorized tool can access your entire local library and may send content to its model provider. Only connect tools you trust.
+Compare the result with the original in PaperSail before you accept it.
 
-## Get PaperSail
+**Access**　The selection tells the tool where to work. Once connected, it can access your entire local library and may send material to its model provider. Only connect tools you trust.
 
-[Latest release](https://github.com/YouHa-UHA/PaperSail/releases/latest)　·　[File checks](docs/install.md)　·　[Updates](docs/updates.md)　·　[Changes](CHANGELOG.md)
+[Connection guide](docs/ai.md)　·　[Editor skill](skills/papersail-editor/SKILL.md)　·　[CLI reference](skills/papersail-editor/references/cli.md)
 
-- **Windows 11 x64**　Choose the file ending in `Setup-x64.exe`. The 3.0.0 installer is unsigned. Windows may warn about an unknown publisher or block installation.
-- **Apple Silicon, macOS 13 or later**　Choose the file ending in `Mac-arm64.zip`. The 3.0.0 build uses an ad hoc signature and has no Apple notarization. macOS may block the first launch. [Apple’s guidance](https://support.apple.com/en-us/102445)
+## Working with the source
 
-Check the source and SHA-256 before opening. Keep your current app until you have opened the new version successfully. PaperSail checks GitHub Releases once a day unless you turn this off in Settings. Downloads start only when you ask.
+Windows and macOS share an editor. Start in `editor/` for ProseMirror input and selection, `src/` for TypeScript layout and document rules, `extension/` for the workspace and WeChat integration, or `desktop/` for the Electron shell.
 
-Back up editable copies before migrating. They may contain the full original image outside the crop. [Local data and access](SECURITY.md)
+From the repository root, use the Node.js version in `.nvmrc` and npm 10.9.4 to install both sets of dependencies and run the tests.
 
-<details>
-<summary><strong>Build, test and contribute</strong></summary>
+```sh
+npm ci --ignore-scripts
+npm --prefix editor ci --ignore-scripts
+npm test
+```
 
-- **Windows**　[Build and install](docs/windows.md)　·　[Upgrade and recovery](windows/installer/README.md)
-- **macOS**　[Build and test](docs/build.md)　·　Local builds are ad hoc signed and have no Apple notarization.
-- **Offline reading**　Open `docs/index.html` in a browser to try heading styles, read all six Chinese samples and download their style files. The samples use fictional people and events.
+This builds the editor and runs unit and CLI tests. To package the desktop app, follow the guide for your platform.
 
-[Architecture](docs/architecture.md)　·　[Platform maintenance](docs/maintaining.md)　·　[Contributing](CONTRIBUTING.md)　·　[Tests](docs/testing.md)
+**Build**　[Windows x64](docs/windows.md)　·　[macOS arm64](docs/build.md)　·　[Architecture](docs/architecture.md)<br>
+**Contribute**　[Contributor guide](CONTRIBUTING.md)　·　[Testing](docs/testing.md)　·　[Cross-platform maintenance](docs/maintaining.md)
 
-</details>
+When reporting a bug, include the OS and PaperSail versions, steps to reproduce and expected behavior. Use a sample post where possible. Keep private drafts, login QR codes and admin URLs out of public reports. [Report a security issue privately](SECURITY.md)
 
-## Licensing
+## Licenses and artwork
 
-Original code and technical documentation use [Apache-2.0](LICENSE). The six style presets use CC0 1.0. Sample text and artwork use CC BY 4.0. Branding, homepage artwork and demo captures have separate terms. Using PaperSail does not change ownership of your work.
+- **Original code and technical documentation**　[Apache-2.0](LICENSE)
+- **Six layout files**　[CC0 1.0](licenses/CC0-1.0.txt). You can use them in your own posts.
+- **Sample text and illustrations**　[CC BY 4.0](licenses/CC-BY-4.0.txt). See the [asset and attribution guide](ASSETS.md) for the logo, cover artwork and screenshots.
 
-[Asset terms and credits](ASSETS.md)　·　[Project notice](NOTICE)　·　[Third-party notices](THIRD_PARTY_NOTICES.md)
+You retain the rights to your own work.
+
+<sub>[Changelog](CHANGELOG.md)　·　[Updates](docs/updates.md)　·　[Local data and security](SECURITY.md)　·　[Notice](NOTICE)　·　[Third-party credits](THIRD_PARTY_NOTICES.md)</sub>
