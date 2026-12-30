@@ -4,8 +4,8 @@
 
 | 电脑 | 3.0.0 对应的文件 | 安装前请留意 |
 | --- | --- | --- |
-| Windows 11 x64 | `PaperSail-3.0.0-Setup-x64.exe` | 按当前用户安装，可能出现发布者或信誉提示。 |
-| Apple 芯片 Mac | `PaperSail-3.0.0-Mac-arm64.zip` | 采用本机临时签名，未经 Apple 公证，首次打开可能被系统拦截。 |
+| Windows 11 x64 | `PaperSail-3.0.0-Setup-x64.exe` | 按当前用户安装。3.0.0 未附 Windows 代码签名，系统可能显示「未知发布者」或阻止安装。 |
+| Apple 芯片 Mac，macOS 13 或更高版本 | `PaperSail-3.0.0-Mac-arm64.zip` | 采用本机临时签名，未经 Apple 公证，首次打开可能被系统拦截。 |
 
 Mac 可在苹果菜单的「关于本机」查看芯片。Intel Mac 请勿选用这个 ZIP。文件名中的版本号会随发布变化。`Source code` 是源码，`papersail-update.json` 供纸帆检查更新使用。若发布页还没有对应安装包，请等候发布。
 
