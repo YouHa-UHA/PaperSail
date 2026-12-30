@@ -1,0 +1,27 @@
+{
+  "format": "papersail.style/1",
+  "name": "一封邀请函",
+  "style": {
+    "theme": "essay",
+    "color": "#365C56",
+    "size": 17,
+    "line": 2.1,
+    "gap": 18,
+    "inset": 20,
+    "indent": false,
+    "face": "song",
+    "classes": {
+      "h2": {
+        "rule": "plain",
+        "face": "song",
+        "weight": 600,
+        "size": 21
+      },
+      "quote": {
+        "face": "song",
+        "rule": "side",
+        "size": 16
+      }
+    }
+  }
+}

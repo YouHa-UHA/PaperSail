@@ -1,0 +1,82 @@
+name: Verify PaperSail
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: macOS application
+            os: macos-15
+          - target: Windows x64 application
+            os: windows-2025
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Select npm 10.9.4 for this job
+        shell: bash
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/papersail-npm" npm@10.9.4
+          echo "$RUNNER_TEMP/papersail-npm/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Restore packages without lifecycle hooks
+        shell: bash
+        run: |
+          test "$(npm --version)" = 10.9.4
+          npm ci --ignore-scripts --no-audit
+          npm --prefix editor ci --ignore-scripts --no-audit
+      - run: npm run check:release
+      - name: Build and check the shared editor on Windows
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          npm run build
+          npm run test:shared
+          node tools/examples.cjs
+          npm run check:release
+      - name: Exercise the packaged Windows client and isolated installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $runtime = Join-Path $env:RUNNER_TEMP 'electron-win.zip'
+          curl.exe --fail --location --retry 3 --proto '=https' --proto-redir '=https' https://github.com/electron/electron/releases/download/v45.7.0/electron-v45.7.0-win32-x64.zip -o $runtime
+          python -X utf8 windows/build.py --runtime $runtime --out dist/PaperSail --setup dist/setup
+          # The Windows runner can pass a short TEMP while Node resolves
+          # the actual profile path. Give Electron, .NET and Python the same root.
+          $qa = Join-Path $env:RUNNER_TEMP 'papersail-desktop'
+          New-Item -ItemType Directory -Path $qa -Force | Out-Null
+          $env:TEMP = node -p "require('node:fs').realpathSync.native(process.argv[1])" $qa
+          $env:TMP = $env:TEMP
+          $env:TMPDIR = $env:TEMP
+          npm.cmd run test:windows
+          python -X utf8 windows/installer/recovery_test.py
+          $version = (Get-Content -Raw desktop/package.json | ConvertFrom-Json).version
+          python -X utf8 windows/installer/test.py --setup "dist/setup/PaperSail-$version-Setup-x64.exe"
+      - name: Check macOS and browser workflows
+        if: runner.os == 'macOS'
+        run: |
+          test "$(uname -m)" = arm64
+          npm test
+          npm run test:browser
+      - name: Build and exercise the isolated Mac client
+        if: runner.os == 'macOS'
+        run: |
+          curl --fail --location --retry 3 --proto '=https' --proto-redir '=https' https://github.com/electron/electron/releases/download/v45.7.0/electron-v45.7.0-darwin-arm64.zip -o "$RUNNER_TEMP/electron.zip"
+          python3 desktop/build.py --runtime "$RUNNER_TEMP/electron.zip" --out dist
+          codesign --verify --deep --strict "dist/纸帆 3.app"
+          npm run test:mac

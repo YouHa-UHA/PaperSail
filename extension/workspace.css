@@ -1,0 +1,90 @@
+/* Article paper and preview have the same 398px writing measure at 430px. */
+.topbar {gap:8px;padding-right:18px}
+.topbar button {padding-inline:10px;gap:6px;font-size:13px}
+.topbar #drafts {padding-left:0;flex-shrink:3}
+.topbar #preview {color:var(--green)}
+.topbar .header-divider {margin:0 7px}
+#leftTabs {justify-content:space-between;padding-inline:26px}
+#insertPane {padding:14px}
+#insertPane button {justify-content:flex-start;width:100%;height:42px;gap:14px;color:#374743}
+#insertPane .icon {color:#66807a}
+.left-head {padding:12px 14px 7px;border-top:1px solid var(--line)}
+.intake-links {padding:0 14px 13px}
+.foot {flex-shrink:0;height:41px;padding-inline:16px 10px}
+.foot button {font-size:12px;color:#667672}
+.entry {height:40px}
+.entry img {width:29px;height:24px}
+.tools {padding-inline:12px;gap:1px}
+#toggleLeft,#toggleRight {display:inline-flex;color:#53635f}
+#toggleLeft {margin-right:auto}
+#toggleRight {margin-left:auto}
+.tools b {margin:0 5px}
+.tools select {max-width:88px;color:#354440}
+.tools .icon {width:17px}
+#design .row {margin-top:7px}
+#design #indent {margin:5px 0}
+.right .pane>section {padding:19px 0 20px}
+.scope {background:#f1f4f3;border-radius:7px;display:flex;padding:3px;gap:3px;margin:12px 0 10px}
+.scope button {flex:1;height:28px;font-size:13px;color:#536562;border-radius:5px}
+.scope button:disabled {opacity:.42}
+.scope button[aria-pressed=true] {background:#fff;color:#1b4138;box-shadow:0 1px 4px #18342b18;font-weight:550}
+.font-field {display:block;position:relative;width:121px}
+#fontFace {border:1px solid #dce4e1;border-radius:6px;color:#344640;background:#fff;font-size:13px}
+#fontFace {appearance:none;padding:0 27px 0 11px;width:100%;height:31px;line-height:29px;cursor:pointer}
+.font-field .icon {width:14px;height:14px;position:absolute;right:9px;top:9px;color:#758581;pointer-events:none}
+#objectPreview {display:flex;gap:12px;align-items:center;overflow-wrap:anywhere;font-size:13px;color:var(--muted)}
+#objectPreview:not(:empty) {margin-top:14px}
+#objectPreview img {width:68px;height:52px;object-fit:contain;background:#f5f7f7;border-radius:6px}
+#captionField {display:block;font-size:13px;color:#465750;margin-top:16px}
+#captionField textarea {margin-top:7px;font-size:13px}
+#editObject {margin-top:12px}
+#design:has(#objectSettings:not([hidden])) #current {order:-1}
+#design:has(#objectSettings:not([hidden])) {display:flex;flex-direction:column}
+#design:has(#objectSettings:not([hidden])) #objectSettings {order:-2}
+#design:has(#objectSettings:not([hidden])) #current {border-bottom:1px solid var(--line)}
+#modal.reader #proofTools button {font-size:13px}
+@media(min-width:1081px) {
+  body.hide-left .left {display:none}
+  body.hide-left .workspace {grid-template-columns:minmax(0,1fr) clamp(288px,23vw,346px)}
+  body.hide-right .workspace {grid-template-columns:clamp(240px,20vw,306px) minmax(0,1fr)}
+  body.hide-right.hide-left .workspace {grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:786px) {
+  body.hide-right .right {display:none}
+}
+@media(min-width:786px) and (max-width:1080px) {
+  body.hide-right .workspace {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:1160px) {
+  .tools {padding-inline:7px;gap:0}
+  .tools button {width:29px}
+  .tools b {margin-inline:3px}
+  .topbar button {padding-inline:7px}
+}
+@media(max-width:1060px) {
+  body:not(.is-writing) #focusMode span,#labEntry span,#export span,.topbar .header-divider {display:none}
+}
+@media(max-width:860px) {
+  .tools b {display:none}
+  .tools select {width:73px}
+  .tools button {width:27px}
+  .topbar #preview span {display:none}
+}
+@media(max-width:480px) {
+  .tools {padding:0 3px}
+  .tools button {min-width:21px;flex:1}
+  .tools select {max-width:60px}
+  #labEntry,#focusMode span,.topbar .brand {display:none}
+}
+body.is-writing .workspace {grid-template-columns:minmax(0,1fr)}
+body.is-writing .workspace aside,body.is-writing .tools,body.is-writing .topbar :is(#aiConnectEntry,#labEntry,#export,#send) {display:none}
+body.is-writing #focusMode {color:var(--green);background:var(--green-soft)}
+body.is-writing #scroll {padding-top:36px}
+body.is-writing .sheet {min-height:calc(100dvh - 138px)}
+body.is-writing #agentNotice {display:none}
+#frameRow {padding-top:7px}
+#picFrame {width:121px;height:31px;border:1px solid #dce4e1;color:#344640;background:white;border-radius:6px;padding-inline:8px;cursor:pointer}
+#styleScope button {padding:0 4px}
+#design:has(#objectSettings:not([hidden])) #current h3 {display:none}
+#design:has(#objectSettings:not([hidden])) #current {padding-top:0}
+#design:has(#objectSettings:not([hidden])) #objectSettings {padding-bottom:2px;border-bottom:0}

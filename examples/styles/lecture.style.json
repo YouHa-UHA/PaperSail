@@ -1,0 +1,13 @@
+{
+  "format": "papersail.style/1",
+  "name": "潮汐与城市",
+  "style": {
+    "theme": "classic",
+    "color": "#127660",
+    "size": 16,
+    "line": 1.85,
+    "gap": 14,
+    "inset": 12,
+    "indent": true
+  }
+}

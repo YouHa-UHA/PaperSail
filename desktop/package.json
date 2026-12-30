@@ -1,0 +1,10 @@
+{
+  "name": "papersail-source",
+  "version": "3.0.0",
+  "license": "Apache-2.0",
+  "productName": "纸帆 3",
+  "private": true,
+  "channel": "public",
+  "connector": "papersail_public",
+  "main": "desktop/main.cjs"
+}

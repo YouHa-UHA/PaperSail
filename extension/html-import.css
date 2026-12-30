@@ -1,0 +1,39 @@
+#htmlDialog {width:min(1030px,94vw);height:min(768px,90dvh);padding:0}
+#htmlDialog[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+#htmlDialog .dialog-head {border-bottom:1px solid var(--line);padding:13px 16px 12px 23px}
+#htmlDialog .hi-columns {display:grid;grid-template-columns:minmax(0,1fr) minmax(355px,.95fr);min-height:0}
+#htmlDialog .hi-form,#htmlDialog .hi-stage {display:flex;flex-direction:column;min-height:0;padding:20px 24px;gap:13px}
+#htmlDialog .hi-stage {background:#eef2f1;align-items:center}
+#htmlDialog .hi-tools {display:flex;align-items:center;gap:9px;font-size:13px;min-height:28px}
+#htmlDialog .hi-tools span {font-size:12px;color:#63736e;margin-left:auto}
+#htmlDialog .hi-stage .hi-tools {width:min(100%,380px)}
+#hiSource {margin:0;flex:1;resize:none;min-height:125px;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;tab-size:2;padding:14px;background:#fafbfb}
+#hiExample {margin-left:auto;height:26px;color:var(--green)}
+#hiPageView {width:min(100%,380px);flex:1;min-height:0;border-radius:14px;background:#fff;box-shadow:0 3px 12px #243c3210;overflow:auto;scrollbar-width:thin}
+#hiPreview {padding:22px 16px;overflow-wrap:anywhere}
+#hiEmpty {padding:45% 12px 0;text-align:center;font-size:13px;color:var(--muted)}
+#hiStatus {font-size:13px;line-height:1.65;color:var(--green);max-height:84px;overflow:auto;overflow-wrap:anywhere}
+#hiStatus.warning {color:#9f541b}
+#hiPreview .hi-text {cursor:text;outline:none}
+#hiPreview .hi-text:hover,#hiPreview .hi-text:focus {outline:1px dashed var(--green);outline-offset:2px}
+#hiPreview .hi-text:empty::before {content:"\200b"}
+#htmlDialog footer {display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:15px 22px}
+#htmlDialog footer label,#htmlDialog footer span {display:flex;align-items:center;gap:6px;font-size:13px;color:#566660}
+.html-card {position:relative;max-width:100%;overflow:auto}
+.html-card [data-html-edit] {display:flex;font-size:12px;gap:5px;height:26px;border-color:transparent;color:var(--green);margin:4px 0 6px auto;padding:0 6px}
+.html-card [data-html-edit]:hover {border-color:#c9ded6}
+.html-card [data-html-edit] .icon {width:14px;height:14px}
+#article .html-card [data-card-text] {cursor:text;outline:none;border-radius:2px;white-space:inherit}
+/* Chromium forces pre-wrap for plaintext-only. Keep the author's whitespace
+   rules intact between edits, with plain-text input on focus. */
+#article .html-card [data-card-text]:not(:focus) {-webkit-user-modify:read-write}
+#article .html-card [data-card-text]:hover {outline:1px dashed #66a996;outline-offset:2px}
+#article .html-card [data-card-text]:focus {outline:1px solid var(--green);outline-offset:2px;background-color:rgba(0,128,102,.06)}
+#article .html-card [data-card-text]:empty::before {content:"\200b"}
+@media(max-width:790px) {
+  #htmlDialog .hi-columns {grid-template-columns:1fr;overflow:auto}
+  #htmlDialog .hi-form,#htmlDialog .hi-stage {min-height:430px;padding:12px 14px}
+  #htmlDialog footer {flex-wrap:wrap;padding:10px 14px;justify-content:flex-end}
+  #htmlDialog footer .push {display:none}
+  #htmlDialog footer label {flex:auto}
+}

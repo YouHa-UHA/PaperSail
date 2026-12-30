@@ -1,0 +1,9 @@
+{
+  "type": "interactive",
+  "effect": "carousel",
+  "pictures": [
+    "a",
+    "b",
+    "c"
+  ]
+}

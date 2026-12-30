@@ -1,0 +1,31 @@
+{
+  "format": "papersail.style/1",
+  "name": "岛屿手记",
+  "style": {
+    "theme": "event",
+    "color": "#9A482F",
+    "size": 16,
+    "line": 1.85,
+    "gap": 16,
+    "inset": 12,
+    "indent": false,
+    "face": "sans",
+    "classes": {
+      "h2": {
+        "rule": "side",
+        "weight": 600,
+        "before": 22,
+        "size": 20
+      },
+      "image": {
+        "gap": 8,
+        "radius": 3
+      },
+      "quote": {
+        "rule": "plain",
+        "face": "song",
+        "size": 18
+      }
+    }
+  }
+}

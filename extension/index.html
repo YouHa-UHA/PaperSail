@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>纸帆 · 推文工作台</title>
+  <link rel="icon" href="assets/48.png">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="crop.css">
+  <script defer src="assets/icons.js"></script>
+  <script defer src="sample.js"></script>
+  <link rel="stylesheet" href="html-import.css">
+  <link rel="stylesheet" href="lecture.css">
+  <link rel="stylesheet" href="intake.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="lab-report.css">
+  <script defer src="union-sample.js"></script>
+  <script defer src="lab-render.js"></script>
+  <script defer src="lab-report.js"></script>
+  <script defer src="article.js"></script>
+  <script defer src="cover.js"></script>
+  <script defer src="cover-ui.js"></script>
+  <script defer src="generated/papersail.js"></script>
+  <script defer src="guide.js"></script>
+  <script defer src="library.js"></script>
+  <script defer src="files.js"></script>
+  <script defer src="crop.js"></script>
+  <script defer src="bridge.js"></script>
+  <script defer src="effects.js"></script>
+  <script defer src="layouts.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="components.js"></script>
+  <script defer src="html-import.js"></script>
+  <script defer src="edition-design.js"></script>
+  <script defer src="lecture.js"></script>
+  <script defer src="lecture-covers.js"></script>
+  <script defer src="edition-panel.js"></script>
+  <script defer src="editions.js"></script>
+  <link rel="stylesheet" href="editions.css">
+  <link rel="stylesheet" href="design-check.css">
+  <script defer src="design-check.js"></script>
+  <script defer src="intake.js"></script>
+  <script defer src="agent-api.js"></script>
+  <link rel="stylesheet" href="writing.css">
+  <link rel="stylesheet" href="workspace.css">
+  <script defer src="writing.js"></script>
+  <script defer src="context-writing.js"></script>
+  <link rel="stylesheet" href="context-writing.css">
+  <link rel="stylesheet" href="shelf.css">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="shelf.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="workspace.js"></script>
+  <link rel="stylesheet" href="cover-designer.css">
+  <link rel="stylesheet" href="workbench.css">
+  <script defer src="cover-designer.js"></script>
+  <script defer src="photo-layout.js"></script>
+  <script defer src="parts.js"></script>
+  <link rel="stylesheet" href="parts.css">
+  <script defer src="workbench.js"></script>
+  <script defer src="showcase.js"></script>
+  <script defer src="transform.js"></script>
+  <link rel="stylesheet" href="transform.css">
+  <script defer src="collection.js"></script>
+  <script defer src="selection.js"></script>
+  <link rel="stylesheet" href="atelier.css">
+  <link rel="stylesheet" href="editorial.css">
+  <script defer src="editorial.js"></script>
+</head>
+<body class="in-library">
+<section id="libraryPage" aria-label="稿件库">
+  <header class="shelf-header">
+    <div class="brand"><img src="assets/128.png" alt="">纸帆</div>
+    <div class="header-divider"></div><strong>稿件库</strong>
+    <div class="push"></div>
+    <button class="flat" id="shelfConnect" aria-haspopup="dialog" hidden><i data-icon="Sparkles"></i>AI 连接</button>
+    <button class="flat shelf-settings" title="设置" aria-label="设置"><i data-icon="Settings"></i></button>
+    <button class="flat" id="shelfHelp" title="使用帮助" aria-label="使用帮助"><i data-icon="CircleHelp"></i></button>
+  </header>
+  <div class="shelf-layout">
+    <nav class="shelf-nav" aria-label="稿件与文件夹">
+      <div id="collections"></div>
+      <button id="collectionShelf" class="shelf-link" aria-haspopup="dialog"><i data-icon="Images"></i><span>素材库</span></button>
+      <button id="editionShelf" class="shelf-link" aria-haspopup="dialog"><i data-icon="LayoutTemplate"></i><span>样刊库</span></button>
+      <div class="shelf-divider"></div>
+      <div class="folder-caption"><span>文件夹</span><button id="folderNew" aria-label="新建文件夹" title="新建文件夹"><i data-icon="Plus"></i></button></div>
+      <div id="folders"></div>
+      <div id="binNav"></div>
+    </nav>
+    <main class="shelf-body">
+      <div class="shelf-row shelf-heading">
+        <h1 id="collectionTitle" tabindex="-1">全部稿件</h1><span id="collectionCount"></span>
+        <div class="push"></div>
+        <button class="outline danger" id="emptyTrash" hidden><i data-icon="Trash2"></i>清空回收站</button>
+        <div id="createActions" class="shelf-row">
+          <button class="outline" id="shelfPaste"><i data-icon="ClipboardPaste"></i>粘贴已有稿</button>
+          <div class="shelf-split">
+            <button class="primary" id="libraryNew"><i data-icon="Plus"></i>新建推文</button>
+            <button class="primary" id="moreNew" aria-label="从样稿或模板新建" title="从样稿或模板新建" aria-haspopup="menu"><i data-icon="ChevronDown"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="shelf-row shelf-controls">
+        <label class="shelf-search ui-search"><i data-icon="Search"></i><span id="draftSearch"></span></label>
+        <div class="push"></div>
+        <button class="flat" id="batchStart" hidden>多选</button>
+        <button class="flat" id="sortDrafts" aria-haspopup="menu"></button>
+      </div>
+      <div id="batchBar" class="shelf-row" hidden>
+        <label><input id="pickAll" type="checkbox" aria-label="全选当前列表"><span id="pickedCount" aria-live="polite">全选</span></label>
+        <div class="push"></div>
+        <button id="batchMove"><i data-icon="FolderInput"></i>移动到</button>
+        <button id="batchTrash" class="danger"><i data-icon="Trash2"></i>移至回收站</button>
+        <button id="batchRestore"><i data-icon="ArchiveRestore"></i>恢复</button>
+        <button class="danger" id="batchPurge" hidden><i data-icon="Trash2"></i>永久删除</button>
+        <button id="batchEnd">取消</button>
+      </div>
+      <div id="shelfHead" class="shelf-columns"><span>稿件</span><span>文件夹</span><span id="dateLabel">修改时间</span></div>
+      <div id="shelfScroll">
+        <div id="shelfItems" role="list" aria-label="稿件列表"></div>
+        <div id="noDraft" hidden></div>
+      </div>
+    </main>
+  </div>
+  <div id="shelfMenu" role="menu" popover="auto"></div>
+</section>
+<header class="topbar">
+  <div class="brand"><img src="assets/128.png" alt="">纸帆</div>
+  <div class="header-divider"></div>
+  <button class="flat" id="drafts" title="返回稿件库"><i data-icon="ArrowLeft"></i>稿件库</button><span id="draftName"></span>
+  <span id="saveState" role="status"></span><button id="retrySave" class="outline" hidden>重试保存</button>
+  <div class="push"></div>
+  <button class="flat" id="aiConnectEntry" aria-haspopup="dialog" title="AI 连接中心" hidden><i data-icon="Sparkles"></i>AI 连接</button>
+  <button class="flat" id="focusMode" aria-label="专注写作" title="专注写作" aria-pressed="false"><i data-icon="Scan"></i><span>专注</span></button>
+  <button class="flat" id="compareDesign" title="试排版式" aria-label="试排版式"><i data-icon="PanelRight"></i><span>试排版式</span></button>
+  <button class="flat" id="preview" aria-haspopup="dialog" aria-label="手机预览" title="手机预览"><i data-icon="Smartphone"></i><span>手机预览</span></button>
+  <button class="primary" id="send"><i data-icon="Send"></i>带本稿去微信</button>
+  <button id="moreDesk" class="flat" title="更多操作" popovertarget="deskMenu"><i data-icon="Ellipsis"></i></button>
+  <div id="deskMenu" popover="auto">
+    <button id="export"><i data-icon="Download"></i>导出</button>
+    <button id="deskFocus"><i data-icon="Scan"></i>专注写作</button>
+    <button id="deskSettings"><i data-icon="Settings"></i>设置</button>
+  </div>
+</header>
+<main class="workspace">
+  <aside class="left">
+    <nav class="tabs" id="leftTabs">
+      <button data-pane="outline" class="active">大纲</button>
+      <button data-pane="insertPane">插入</button>
+      <button data-pane="gallery">素材</button>
+    </nav>
+    <div id="outline" class="pane"></div>
+    <div id="gallery" class="pane" hidden></div>
+    <div class="pane" id="insertPane" hidden>
+      <label class="component-search"><i data-icon="Search"></i><input type="search" id="insertSearch" placeholder="搜索组件" aria-label="搜索组件"></label>
+      <div id="insertAnchor" hidden></div>
+      <section class="insert-set">
+        <h3>常用</h3><div class="insert-actions">
+          <button data-insert="h2"><i data-icon="Heading2"></i>章节标题</button>
+          <button data-insert="h3"><i data-icon="Heading3"></i>小标题</button>
+          <button data-insert="quote"><i data-icon="Quote"></i>引用</button>
+          <button data-insert="date"><i data-icon="CalendarDays"></i>日期地点</button>
+          <button data-insert="profile"><i data-icon="FilePenLine"></i>人物介绍</button>
+          <button data-insert="image"><i data-icon="ImagePlus"></i>本地图片</button>
+        </div>
+      </section>
+      <section class="insert-set">
+        <h3>图文组合</h3>
+        <button class="combination" data-insert="pair"><span><img alt="" src="union/isle-2-1-preview.jpg"><img alt="" src="union/isle-4-1-preview.jpg"></span>双栏画册</button>
+        <button class="combination" data-insert="photoText"><span><img alt="" src="union/isle-2-1-preview.jpg"><i></i></span>左图右文</button>
+      </section>
+      <section class="insert-set">
+        <h3>我的组件<button id="myParts" title="保存和管理我的组件"><i data-icon="Folder"></i>管理</button></h3>
+        <div id="savedParts"></div>
+        <button id="keepComponent"><i data-icon="Plus"></i>存为组件</button>
+      </section>
+      <section class="insert-set">
+        <h3>更多</h3>
+        <button id="labEntry" aria-haspopup="dialog"><i data-icon="LayoutTemplate"></i>组件库</button>
+        <button id="transformSelection"><i data-icon="RefreshCw"></i>转换选中内容</button>
+        <button data-insert="p"><i data-icon="Pilcrow"></i>正文</button>
+        <button id="insertFromShelf"><i data-icon="Images"></i>从素材库插入</button>
+        <button id="htmlImport" title="插入 HTML 源码和原图"><i data-icon="FileCode2"></i>插入 HTML</button>
+      </section>
+      <section class="insert-set" id="catalogMatches" hidden><h3>组件库</h3><div id="matchingParts"></div></section>
+      <p id="noComponent"  class="hint" hidden>没有匹配的组件</p>
+    </div>
+    <div class="left-head">
+      <button id="ai" title="粘贴 Markdown 或已有正文"><i data-icon="ClipboardPaste"></i>粘贴文稿</button>
+    </div>
+    <div class="foot"><span id="stats"></span><button class="flat shelf-settings" title="设置" aria-label="设置"><i data-icon="Settings"></i></button><button id="help" class="flat" title="使用帮助"><i data-icon="CircleHelp"></i>帮助</button></div>
+  </aside>
+  <section class="desk">
+    <div class="tools">
+      <button id="toggleLeft" title="文章大纲与素材"><i data-icon="PanelLeft"></i></button>
+      <button id="undo" title="撤销"><i data-icon="Undo2"></i></button>
+      <button id="redo" title="重做"><i data-icon="Redo2"></i></button>
+      <b></b>
+      <select id="kind" aria-label="段落类型">
+        <option value="p">正文</option>
+        <option value="h2">章节标题</option>
+        <option value="h3">小标题</option>
+        <option value="quote">引文</option>
+        <option value="image" disabled>图片</option>
+        <option value="html" disabled>HTML 版式</option>
+        <option value="layout" disabled>排版组件</option>
+        <option value="interactive" disabled>图文组件</option>
+        <option value="profile" disabled>人物卡</option>
+      </select>
+      <b></b>
+      <button id="bold" title="加粗"><i data-icon="Bold"></i></button>
+      <button id="italic" title="斜体"><i data-icon="Italic"></i></button>
+      <button id="underline" title="下划线"><i data-icon="Underline"></i></button>
+      <button id="highlight" title="高亮"><i data-icon="Highlighter"></i></button>
+      <button id="bullet" title="项目符号"><i data-icon="List"></i></button>
+      <button id="align" title="切换左对齐、居中和右对齐"><i data-icon="AlignCenter"></i></button>
+      <b></b>
+      <button id="addPic" title="插入图片"><i data-icon="ImagePlus"></i></button>
+      <button id="addBlock" title="插入段落或标题"><i data-icon="Plus"></i></button>
+      <button id="selectBlocks" title="多选连续内容" aria-label="多选连续内容" aria-pressed="false"><i data-icon="CheckCheck"></i><span>多选</span></button>
+      <button id="toggleRight" title="排版与封面"><i data-icon="PanelRight"></i></button>
+    </div>
+    <div id="rangeTools" role="toolbar" aria-label="多选排版" hidden></div>
+    <div id="scroll">
+      <div class="sheet">
+        <div id="headline" contenteditable="plaintext-only" role="textbox" aria-label="推文标题" data-placeholder="输入推文标题"></div>
+        <div id="article"></div>
+        <button id="append" class="flat"><i data-icon="Plus"></i>添加内容</button>
+      </div>
+    </div>
+  </section>
+  <aside class="right">
+    <nav id="rightTabs" class="tabs">
+      <button data-pane="design" class="active">排版</button>
+      <button data-pane="covers">封面与摘要</button>
+    </nav>
+    <div class="pane" id="design">
+      <section id="quickChoices" hidden></section>
+      <section id="objectSettings" hidden>
+        <h3 id="objectTitle"></h3>
+        <button class="outline wide" id="psArrangePhotos" hidden></button><div id="objectPreview"></div>
+        <div id="photoActions">
+          <button class="outline" id="replacePic"><i data-icon="Replace"></i>换图</button>
+          <button class="outline" id="cropPhoto"><i data-icon="Crop"></i>裁切</button>
+        </div>
+        <label class="row" id="frameRow"><span>裁切比例</span><select id="picFrame" aria-label="裁切比例">
+          <option value="full">原图</option><option value="panorama">宽幅 2.35∶1</option><option value="square">方形 1∶1</option>
+        </select></label>
+        <label id="captionField"><span>图片说明</span><textarea class="input" rows="2" id="caption" placeholder="添加图片说明"></textarea></label>
+        <button id="restoreOriginal" class="flat" hidden><i data-icon="RotateCcw"></i>恢复原图</button>
+        <button class="outline wide" id="editObject"></button>
+      </section>
+      <section id="paintSettings" hidden></section>
+      <section id="contextStyle" hidden></section>
+      <section id="globalSettings">
+        <h3 class="edition-heading" title="切换风格，保留正文字号、缩进与留白">全文版式<button class="flat" id="editionTrial" aria-haspopup="dialog">样刊试排<i data-icon="ChevronRight"></i></button></h3>
+        <div id="templates"></div>
+        <button class="outline wide" id="fillSampleSlots" hidden>补填样刊组件</button>
+        <h3>主题色</h3>
+        <div id="tones"></div>
+      </section>
+      <section id="bodySettings">
+        <h3><span id="settingLabel">正文设置</span><button id="reset" class="flat"><i data-icon="RotateCcw"></i>重置</button></h3>
+        <div class="scope" id="styleScope">
+        <button id="fullScope" aria-pressed="true">全文</button>
+        <button id="localScope" aria-pressed="false">本段</button>
+        </div>
+        <label class="row" id="fontRow"><span>正文字体</span>
+          <span class="font-field"><select id="fontFace" aria-label="正文字体"><option value="sans">系统字体</option><option value="song">宋体</option></select><i data-icon="ChevronDown"></i></span>
+        </label>
+        <div id="typography"></div>
+        <label class="row"><span>首行缩进</span><input type="checkbox" id="indent" role="switch"></label>
+      </section>
+      <section id="current">
+        <h3>当前段落</h3>
+        <div class="block-actions">
+          <button data-op="up" title="上移"><i data-icon="ArrowUp"></i>上移</button>
+          <button data-op="down" title="下移"><i data-icon="ArrowDown"></i>下移</button>
+          <button data-op="duplicate" title="复制"><i data-icon="Copy"></i>复制</button>
+          <button data-op="delete" title="删除"><i data-icon="Trash2"></i>删除</button>
+        </div>
+
+      </section>
+    </div>
+    <div class="pane" id="covers" hidden>
+      <section>
+        <h3>文章封面<button id="redrawLecture" class="flat" hidden>更新讲座资料</button></h3>
+        <button class="primary wide" id="designCovers"><i data-icon="LayoutTemplate"></i>设计双封面</button>
+        <div id="coverSlots"></div>
+        <p class="hint">填入前可预览两种裁切并选择同步封面。也可单独导出原图。</p>
+      </section>
+      <section>
+        <h3><label for="digest">推文摘要</label><small id="digestCount"></small></h3>
+        <textarea id="digest" rows="6" placeholder="填写分享时显示的摘要"></textarea>
+      </section>
+    </div>
+  </aside>
+</main>
+<div id="groupTools" hidden>
+  <button id="arrangeHere" title="换排法" aria-label="换排法"><i data-icon="LayoutTemplate"></i><span>换排法</span></button>
+  <button id="orderHere" title="调整顺序" aria-label="调整顺序"><i data-icon="ArrowDownWideNarrow"></i><span>调整顺序</span></button>
+</div>
+<div id="insertionLine" hidden></div>
+<button id="layoutNotice" hidden></button>
+<div id="agentNotice" role="status" hidden></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="lab" aria-label="组件库"></dialog>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="dialog-head"><h2 id="dialogTitle"></h2><button class="flat" title="关闭" aria-label="关闭" id="close"><i data-icon="X"></i></button></div>
+  <div id="dialogBody"></div>
+  <div id="dialogFoot"></div>
+</dialog>
+<input hidden type="file" id="pick" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+<input hidden type="file" id="openFile" accept=".papersail.json">
+</body>
+</html>

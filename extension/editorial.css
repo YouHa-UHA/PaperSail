@@ -1,0 +1,123 @@
+/* PaperSail 3. The three quiet, white rails surround a mobile-width page. */
+:root{--green:#087d67;--green-soft:#e5f4ef;--line:#e2e6e5;--ink:#182727;--muted:#61716f;--canvas:#f4f4f2}
+header.topbar,.workspace .tools,.workspace aside{background:#fff}
+.topbar .brand{font-size:21px;gap:10px;font-weight:650;letter-spacing:1px}
+.topbar .brand img{width:32px;height:32px}
+.topbar #drafts{margin-left:6px}
+.topbar #draftName{font-size:14px;white-space:nowrap;font-weight:600;min-width:36px;padding-right:6px}
+.topbar #preview,.topbar #compareDesign,.topbar #drafts{color:var(--ink)}
+.topbar #compareDesign .icon{transform:none}
+.topbar #send{font-size:14px;font-weight:550;padding-inline:15px;flex:none}
+.topbar #moreDesk{padding:0 5px}
+.topbar #moreDesk svg{width:21px;height:21px}
+#deskMenu{position:fixed;inset:55px 12px auto auto;width:173px;padding:6px;margin:0;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:0 6px 28px #0e33211c;-webkit-app-region:no-drag}
+#deskMenu button{width:100%;gap:12px;justify-content:start}
+#deskMenu button svg{width:16px;color:var(--muted)}
+body:not(.is-writing) .topbar #focusMode,body.is-writing :is(#compareDesign,#moreDesk){display:none}
+body.is-writing #focusMode span{display:inline}
+.topbar:has(#retrySave:not([hidden])) #saveState{color:#a3381e}
+.topbar #retrySave{color:#a3381e;border-color:#edc5b8;font-size:12px;height:29px}
+@media(min-width:880px){
+ .topbar button#compareDesign span,.topbar button#preview span{display:inline}
+ header.topbar #saveState{display:flex;flex:none}
+}
+@media(max-width:1149px){
+ .topbar button{padding-inline:6px;font-size:13px}
+ header.topbar #send{padding-inline:10px;font-size:13px}
+ header.topbar #saveState{font-size:11.5px}
+ .topbar .brand{font-size:16px;gap:6px}
+ .topbar #draftName{font-size:13px}
+ .topbar #aiConnectEntry{font-size:12px}
+ .topbar #drafts{margin-left:1px}
+ header.topbar:has(#retrySave:not([hidden])) #draftName{display:none}
+}
+@media(max-width:879px){
+ .topbar #aiConnectEntry,.topbar .brand,.topbar #draftName{display:none}
+ header.topbar:has(#retrySave:not([hidden])) #saveState{display:flex}
+}
+@media(max-width:600px){
+ header.topbar #send{font-size:0;gap:0;padding:0 8px}
+ header.topbar #preview,header.topbar #compareDesign{padding:0 4px}
+}
+.workspace .desk{background:var(--canvas)}
+.workspace .sheet{width:min(430px,calc(100% - 36px));padding:27px 16px 24px;min-height:max(570px,calc(100dvh - 183px));border-radius:8px;box-shadow:0 1px 3px #1a281b11,0 6px 19px #182a200b,0 0 0 1px #182a2010}
+#scroll{padding-top:22px}
+.workspace .tabs button{font-size:15px;height:53px}
+.workspace .tabs button.active:after{bottom:-1px;height:3px;border-radius:3px}
+.workspace .tools{height:54px}
+.workspace .tools :is(#toggleLeft,#toggleRight){opacity:.72}
+.workspace .tools button:hover{opacity:1}
+@media(min-width:1081px){
+ body:not(.is-writing,.hide-left,.hide-right) .workspace{grid-template-columns:clamp(234px,19.3vw,300px) minmax(0,1fr) clamp(297px,23.6vw,352px)}
+}
+#outline .entry{height:39px;gap:13px;color:#2e393b;font-size:13.5px}
+#outline .entry.h3{padding-left:22px;font-size:13px}
+#outline .entry.h3 em{font-size:12px}
+#outline .entry.selected{color:var(--green);font-weight:600}
+#outline .entry img{width:35px;height:24px;object-fit:cover;border-radius:5px}
+.workspace .left-head{padding:10px 13px 2px}
+.left-head #ai{font-size:13px;height:34px;font-weight:500}
+.left .foot{border:0}
+#insertPane{padding:13px clamp(13px,1.45vw,22px) 25px}
+.component-search{border-radius:7px;display:flex;gap:8px;align-items:center;padding:0 10px;height:35px;border:1px solid #d9e0de}
+.component-search:focus-within{border-color:var(--green);box-shadow:0 0 0 2px var(--green-soft)}
+.component-search input{border:0;box-shadow:none;outline:none;background:none;min-width:0;flex:1;padding:0;font-size:13px}
+.component-search input:focus{outline:none;box-shadow:none}
+#insertPane .insert-set{padding:16px 0}
+#insertPane .insert-set+.insert-set{border-top:1px solid var(--line)}
+#insertPane h3{margin:1px 0 10px;font-size:14px;color:var(--ink);min-height:23px}
+#insertPane button{padding:0 4px;height:34px;gap:8px;font-size:13px;color:#253031}
+#insertPane button:hover{color:var(--green);background:#eff8f4}
+#insertPane button .icon{color:#627376}
+#insertPane .insert-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 5px}
+#insertPane button.combination{height:auto;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0 0 4px;border-radius:8px;font-size:12.5px;color:#495b59}
+#insertPane .combination+.combination{margin-top:10px}
+#insertPane .combination span{display:flex;width:100%;gap:4px;padding:7px;aspect-ratio:2.55;border:1px solid #dbe0df;border-radius:7px;overflow:hidden}
+#insertPane .combination img{object-fit:cover;min-width:0;min-height:0;flex:1}
+#insertPane .combination i{flex:1;align-self:center;height:78%;margin:0 4px;background:repeating-linear-gradient(#d2d9d8 0 3px,transparent 3px 10px)}
+#insertPane #myParts{width:auto;color:var(--green);font-size:12px;min-height:0;height:25px;border:0;gap:5px}
+#savedParts button span{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#insertPane #keepComponent{color:var(--green)}
+#insertAnchor{font-size:12px;color:var(--green);margin-top:10px;display:flex;gap:8px;align-items:center}
+#insertAnchor:before{content:'';height:1px;width:18px;background:var(--green)}
+#design #objectTitle.photo-path{justify-content:flex-start;font-size:14px;gap:8px}
+#objectTitle.photo-path span{color:var(--muted);font-weight:400}
+#objectTitle.photo-path strong{color:var(--green);font-weight:600}
+body.photo-active #design #objectSettings{display:flex;flex-direction:column}
+body.photo-active #objectPreview img{width:100%;height:auto;max-height:clamp(125px,24vh,245px);border-radius:7px;object-fit:contain;background:#f3f5f3}
+body.photo-active #objectPreview span{display:none}
+#photoActions{display:flex;gap:10px;margin-top:11px}
+#photoActions button{height:35px;flex:1;color:#293438;font-size:13px}
+#captionField textarea{min-height:36px;line-height:1.55;resize:vertical}
+#objectSettings #frameRow{order:2}
+#objectSettings #restoreOriginal{order:3;margin-top:6px;font-size:12px;align-self:flex-end;color:var(--green)}
+#objectSettings #psArrangePhotos{order:4;font-size:13px}
+.photo-active #article .block.focused:has(img)::before{display:none}
+.photo-active #article .block.ProseMirror-selectednode:has(img){outline:none}
+.photo-active #article .block.focused img:not(.ProseMirror-separator){outline:2px solid var(--green);outline-offset:1px}
+#groupTools{position:fixed;z-index:3;padding:3px;display:flex;align-items:center;gap:4px;border-radius:8px;border:1px solid #dae0dc;background:#fffffff7;box-shadow:0 4px 13px #21392c1f}
+#groupTools button{height:28px;padding-inline:9px;gap:5px;font-size:12px}
+#groupTools button:hover{color:var(--green);background:var(--green-soft)}
+#groupTools button .icon{width:15px}
+#insertionLine{position:fixed;z-index:3;pointer-events:none;background:var(--green);height:2px}
+#insertionLine:before{content:'';position:absolute;left:-3px;top:-2px;width:6px;height:6px;background:var(--green);border-radius:100%}
+.photo-text{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:15px}
+.photo-text img{width:100%;max-height:240px;object-fit:contain}
+#alongError{color:var(--control-error);font-size:13px}
+#groupTools{flex-direction:column;gap:0;padding:4px;width:107px}
+#groupTools button{width:100%;height:34px;justify-content:flex-start;gap:7px}
+#groupTools button+button{border-top:1px solid var(--line);border-radius:0 0 6px 6px}
+#groupTools.compact{width:42px}
+#groupTools.compact button{justify-content:center}
+#groupTools.compact button span{display:none}
+#design:has(#objectSettings:not([hidden])) #current.single-photo h3{display:flex;font-size:13px;font-weight:500;color:var(--muted);padding-top:10px}
+.photo-active #article .block.focused:has(img):before,.photo-active #article .block:hover:has(img):before{display:none}
+.photo-active #article .block.focused img:not(.ProseMirror-separator){outline-offset:0}
+
+/* The six launch samples stay scannable even in a short desktop window. */
+#modal.ps-examples{width:min(985px,94vw)}
+@media(min-width:1010px){
+  #modal .ps-specimens{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #modal .ps-specimens img{height:clamp(76px,15vh,144px)}
+  #modal .ps-specimens span{padding:12px 16px 15px}
+}

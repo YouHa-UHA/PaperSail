@@ -1,0 +1,20 @@
+{
+  "name": "papersail-writing",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "prosemirror-view": "1.44.3",
+    "prosemirror-state": "1.4.4",
+    "prosemirror-commands": "1.7.2",
+    "prosemirror-model": "1.25.13",
+    "prosemirror-keymap": "1.2.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "private": true,
+  "packageManager": "npm@10.9.4",
+  "scripts": {
+    "build": "node build.cjs"
+  }
+}

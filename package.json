@@ -1,0 +1,31 @@
+{
+  "name": "papersail-workspace",
+  "version": "3.0.0",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "vue": "3.5.47"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/node": "24.10.1",
+    "playwright": "1.62.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.2"
+  },
+  "engines": {
+    "node": ">=24.22 <25"
+  },
+  "private": true,
+  "packageManager": "npm@10.9.4",
+  "scripts": {
+    "check": "tsc --noEmit && tsc -p tsconfig.desktop.json --noEmit && node tools/check-workspace.cjs",
+    "build:editor": "npm --prefix editor run build",
+    "build": "npm run check && npm run build:editor && tsc -p tsconfig.desktop.json && vite build && node tools/build-skill-gallery.cjs",
+    "test": "npm run build && node --test tests/unit/*.test.mjs && node tests/papersail-cli.cjs",
+    "test:browser": "node tests/update-ui.cjs && node tests/editor-policy.cjs && node tests/wechat.cjs && node tests/context-writing.cjs && node tests/transform.cjs && node tests/editions.cjs && node tests/edition-design.cjs && node tests/cover-designer.cjs && node tests/design-check.cjs && node tests/agent-layouts.cjs && node tests/capabilities.cjs && node tests/atelier.cjs && node tests/parts-design.cjs && node tests/cover-layers.cjs && node tests/agent-photos.cjs && node tests/shelf-v3.cjs && node tests/workbench3.cjs && node tests/desk-v3.cjs && node tests/cover-lecture-v3.cjs && node tests/input-v3.cjs && node tests/delivery-release.cjs && node tests/cover-retry-release.cjs && node tests/insert-release.cjs && node tests/long-release.cjs && node tools/examples.cjs",
+    "test:windows": "node tools/test-windows.cjs",
+    "test:mac": "node tests/update-desktop.cjs \"dist/纸帆 3.app\" && node tests/shelf-v3.cjs \"dist/纸帆 3.app\" && node tests/desk-v3.cjs \"dist/纸帆 3.app\" && node tests/public-mac.cjs \"dist/纸帆 3.app\" && node tests/agent-mac.cjs \"dist/纸帆 3.app\" && node tests/input-v3.cjs \"dist/纸帆 3.app\" && node tests/insert-release.cjs \"dist/纸帆 3.app\" && node tests/composition.cjs \"dist/纸帆 3.app\"",
+    "check:release": "node tools/check-workspace.cjs && node tools/check-release.cjs",
+    "test:shared": "node --test tests/unit/core.test.mjs tests/unit/design.test.mjs tests/unit/editions.test.mjs tests/unit/lecture-bindings.test.mjs tests/unit/media.test.mjs tests/unit/library-ready.test.mjs tests/unit/shelf-text.test.mjs tests/unit/wechat-session.test.mjs tests/unit/update-manifest.test.mjs tests/unit/updates.test.mjs tests/unit/release-version.test.mjs"
+  }
+}

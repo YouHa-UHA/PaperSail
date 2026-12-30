@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6ef">
+  <meta name="description" content="纸帆 PaperSail 是一款为公众号作者设计的图文编辑器。读六篇样稿，在原文中试排小标题，看看横版和方形封面怎样各自取景。">
+  <title>纸帆 PaperSail · 公众号图文编辑器</title>
+  <link rel="icon" href="media/showcase/icon.png">
+  <link rel="stylesheet" href="showcase.css">
+  <script defer src="showcase.js"></script>
+</head>
+<body>
+<a href="#type" class="skip">跳至排版演示</a>
+<main>
+  <header class="front" id="top">
+    <picture><source media="(max-width: 720px)" srcset="media/showcase/harbor-mobile.jpg"><img class="sea" src="media/showcase/harbor.jpg" width="1662" height="946" alt="" fetchpriority="high"></picture>
+    <div class="brand">
+      <h1><img src="media/showcase/icon.png" width="128" height="128" alt="">纸帆 <span>PaperSail</span></h1>
+      <p>为公众号作者设计的开源图文编辑器</p>
+    </div>
+    <nav aria-label="首页导航">
+      <a href="#type">排版</a><a href="#covers">封面</a><a href="#samples">样稿</a>
+      <a href="#guide">指南</a><a class="get" href="#get">获取纸帆</a>
+    </nav>
+    <div class="excerpt">
+      <blockquote>那只旧录音笔里，<br>有一条可以闭着眼睛走完的回家路。</blockquote>
+      <a href="reading/last-ferry.html">选自纸帆样稿《下班以后》第四期</a>
+    </div>
+  </header>
+
+  <section class="intro wrap">
+    <h2>关于纸帆</h2>
+    <div><p>一本杂志读久了，有时只看题头，<br>就知道翻到了哪一栏。</p>
+    <p>做纸帆时，我们也在意这种熟悉感。</p></div>
+  </section>
+
+  <section id="type" class="demo wrap">
+    <div class="text">
+      <h2>在原文中试排</h2>
+      <p>选定样式后，可以只改这一处，<br class="wide">也可以应用到同级标题。</p>
+      <div id="choices" role="group" aria-label="试排「一条看不见的路」">
+        <button data-look="plain" aria-pressed="false">素净</button>
+        <button data-look="side" aria-pressed="false">侧线</button>
+        <button data-look="bookends" aria-pressed="true">居中短线</button>
+      </div>
+      <button class="under" id="spread" aria-haspopup="dialog">对照两处小标题</button>
+    </div>
+    <figure class="trial">
+      <a class="zoom" id="screen" data-zoom href="media/showcase/bookends-detail.jpg" aria-label="放大试排画面">
+        <picture><source media="(max-width: 600px)" srcset="media/showcase/bookends-mobile.jpg">
+        <img width="1932" height="1608" id="brush" src="media/showcase/bookends-detail.jpg" alt="纸帆实机画面，第一节标题「一条看不见的路」使用居中短线。" loading="lazy"></picture>
+      </a>
+      <figcaption><span aria-live="polite" id="trial-label">一条看不见的路　·　居中短线</span>
+        <a href="media/showcase/workbench.jpg" data-zoom data-title="《下班以后》的编辑工作台">查看完整工作台</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="covers" id="covers">
+    <div class="wrap">
+      <h2>横版与方形封面</h2>
+      <p>两种画幅可以分别取景，标题也可以各自分行。</p>
+      <div class="pair">
+        <figure><figcaption>横版 <span>2.35∶1</span></figcaption>
+          <a href="media/showcase/ferry-wide.jpg" data-zoom class="zoom"><img width="1880" height="800" src="media/showcase/ferry-wide.jpg" loading="lazy" alt="横版封面，岸上的房子和右边的帆船都在画面里。"></a>
+        </figure>
+        <figure><figcaption>方形 <span>1∶1</span></figcaption>
+          <a href="media/showcase/ferry-square.jpg" data-zoom class="zoom"><img width="800" height="800" src="media/showcase/ferry-square.jpg" loading="lazy" alt="方形封面，标题在「当船」后换行，帆船完整入画。"></a>
+        </figure>
+      </div>
+      <div class="note"><p>封面借用了这一期的题头「当船离开码头」。文章仍用原题《把最后一班船的声音带回家》。</p>
+      <a data-zoom href="media/showcase/covers.png" data-title="纸帆封面设计器，两个画幅各有自己的取景和标题。">查看封面设计器</a></div>
+    </div>
+  </section>
+
+  <section class="series wrap">
+    <div><h2>下一期<wbr>《下班以后》</h2>
+      <p>从第四期的菜单里选「用这篇的设计」，勾选「保留栏目题头」。</p>
+      <p>新稿的页首，还是「下班以后」。<br class="wide">期号、正文、照片和封面都留在第四期。</p></div>
+    <div class="sheets">
+      <figure><figcaption>第四期</figcaption><a data-zoom href="media/showcase/issue-four.png" class="zoom"><img width="860" height="630" src="media/showcase/issue-four.png" loading="lazy" alt="第四期的刊名、期号和题头"></a></figure>
+      <figure><figcaption>新稿</figcaption><a data-zoom href="media/showcase/issue-new.png" class="zoom"><img width="860" height="630" src="media/showcase/issue-new.png" loading="lazy" alt="沿用上期的栏目名称和颜色，新稿的标题与正文留空"></a></figure>
+    </div>
+  </section>
+
+  <section id="samples" class="shelf">
+    <div class="wrap">
+      <h2>翻一翻样稿</h2>
+      <p>点开封面就能读。每篇的末尾都附有一份版式，可以带进纸帆，用自己的文章试排。</p>
+      <div class="books">
+        <a href="reading/last-ferry.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-last-ferry.jpg" alt=""><span>下班以后</span><small>人物手记</small></a>
+        <a href="reading/coast.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-coast.jpg" alt=""><span>海岸观察课</span><small>活动预告</small></a>
+        <a href="reading/island.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-island.jpg" alt=""><span>岛屿手记</span><small>双栏画册</small></a>
+        <a href="reading/annual.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-annual.jpg" alt=""><span>这一年，我们在岛上</span><small>年度回顾</small></a>
+        <a href="reading/lecture.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-lecture.jpg" alt=""><span>潮汐与城市</span><small>讲座预告</small></a>
+        <a href="reading/invitation.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-invitation.jpg" alt=""><span>一封邀请函</span><small>读书会短笺</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" class="guide wrap">
+    <h2>写第一篇推文</h2>
+    <div>
+      <details open><summary>手里已经有一篇稿，怎么开始？</summary>
+        <p>在稿件库新建推文，选「粘贴文稿」。点一下小标题，再点行尾的小画笔，在原文里挑样式。想从头写，输入文章标题后按回车就能落笔。</p>
+        <p>稿件保存在本机，写作和排版无需登录。换电脑前，请导出可编辑副本。副本里可能还保留着照片裁切区域以外的原图。</p>
+      </details>
+      <details><summary>怎样把常用的一段做成组件？</summary>
+        <p>以每期末尾的作者简介为例。在「插入」里选「存为组件」，指定这几段图文的起止位置，给组件取个名字。下一期就能从「我的组件」里找到它，换上新的照片和文字。</p>
+      </details>
+      <details><summary>想让 AI 试排一段引文？</summary>
+        <p>在「AI 连接」中配置常用工具。连好后，在纸帆里选中引文，试着把这句话发给它。</p>
+        <blockquote id="request">保留引文原句，字号比正文小一号，段前、段后各留一行。请先给我看试排效果。</blockquote>
+        <button id="copy" class="under" aria-live="polite">复制这段话</button>
+        <p>选区是这次要改的地方。授权后，工具可以访问整个本机稿件库，也可能把内容发送给模型服务。请只连接信任的工具。</p>
+      </details>
+      <details><summary>怎样把稿件带到微信公众号？</summary>
+        <p>选择「带本稿去微信」，在内置浏览器登录。核对公众号和要填入的那篇图文，确认后，纸帆会上传配图并尝试填入内容。</p>
+        <p>请亲自在微信里保存草稿、重新打开，再用手机核对图片、封面和互动效果。微信编辑器可能改变部分样式。最后一步发布由你在微信里完成。</p>
+      </details>
+    </div>
+  </section>
+  <footer id="get">
+    <div class="wrap">
+      <div class="colophon">
+        <h2><img src="media/showcase/icon.png" alt="" width="64" height="64">纸帆 PaperSail</h2>
+        <p>3.0　·　Windows 11 x64　/　<span>macOS（Apple 芯片）</span></p>
+      </div>
+      <div class="availability">
+        <h3>从 GitHub 下载</h3>
+        <p><span>Windows 选 <bdi>Setup-x64.exe</bdi></span>　<span>Mac 选 <bdi>Mac-arm64.zip</bdi></span><br>Mac 版未经 Apple 公证，首次打开可能被系统拦截。</p>
+        <div class="downloads">
+          <a href="https://github.com/YouHa-UHA/PaperSail/releases" class="releases">查看发布版本 <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/YouHa-UHA/PaperSail/blob/main/docs/install.md">安装与校验</a>
+        </div>
+      </div>
+      <div class="fine"><span>© 2026 YouHa-UHA　 <span>代码 Apache 2.0</span>　 <span>样稿图文 CC BY 4.0</span></span><a href="#top">回到卷首</a></div>
+    </div>
+  </footer>
+</main>
+<dialog id="lightbox" aria-labelledby="caption">
+  <div class="lightbar"><span id="caption"></span><button id="close-light" autofocus>关闭</button></div>
+  <div id="compare" role="group" aria-label="同级标题前后对照" hidden>
+    <button aria-pressed="true" data-state="before">只改第一处</button>
+    <button aria-pressed="false" data-state="both">用于同级标题</button>
+  </div>
+  <div class="lightstage"><img id="enlarged" alt=""></div>
+</dialog>
+</body>
+</html>

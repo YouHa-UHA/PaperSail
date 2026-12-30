@@ -1,0 +1,4 @@
+interface:
+  display_name: "纸帆 · 本地图文工具"
+  short_description: "查询排版和微信兼容能力，试排与另存讲座样刊、导入图文、设置封面、预览与局部更新纸帆稿件"
+  default_prompt: "使用 $papersail-editor 查询本机纸帆版本、可用组件与微信兼容范围。"

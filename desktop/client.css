@@ -1,0 +1,102 @@
+/* Keep the same 66px title bar in both views. Native traffic lights sit on the left. */
+.topbar, #browserHeader {
+  padding-left:96px;
+  -webkit-app-region:drag;
+  user-select:none;
+}
+button, input, select, [contenteditable] { -webkit-app-region:no-drag }
+.topbar #draftName { max-width:min(29vw,425px) }
+#browserHeader { display:flex;align-items:center;gap:12px;height:66px;padding-right:24px;border-bottom:1px solid var(--line) }
+.browsing .topbar, .browsing .workspace { display:none }
+.browsing #libraryPage { visibility:hidden }
+#shelfWechat {color:white;height:36px;margin-left:8px;padding-inline:14px;font-size:13px;font-weight:550}
+#shelfWechat .icon {width:17px;height:17px}
+#browserArea { background:white;position:fixed;inset:0 }
+#modeHint { color:var(--green);font-size:12px;border-radius:6px;padding:5px 9px;background:var(--green-soft) }
+#handoff {
+  border-right:1px solid var(--line);position:absolute;left:0;top:66px;bottom:0;width:310px;
+  display:block;padding:0 21px 24px;overflow:auto;scrollbar-width:thin;
+}
+#handoff>section { padding:20px 0;border-bottom:1px solid var(--line) }
+#handoff>section:last-child { border:0 }
+.summary-head { display:flex;justify-content:space-between;align-items:center;font-weight:600 }
+#revise { height:24px;padding:0;color:var(--green);font-size:12px }
+.wide-preview { display:block;border-radius:6px;width:100%;margin-top:12px }
+#manuscriptSummary h2 { margin:12px 0 7px;font-size:16px;font-weight:600;line-height:1.55;overflow-wrap:anywhere }
+.summary-stats { color:var(--muted);font-size:12px }
+#handoff .hint { font-size:13px;margin:7px 0 0 }
+#handoff .notice { padding-top:9px;color:#99591d;font-size:12px }
+#writeStatus summary {cursor:pointer;color:var(--green);margin-top:6px}
+#checkTarget, #applyArticle { margin-top:11px }
+#checkTarget { color:var(--green);border-color:#a5cec1 }
+#checkTarget:hover { background:var(--green-soft) }
+#writeStatus:not(:empty) {
+  margin-top:12px;padding:12px;background:#f4f7f6;border-radius:8px;line-height:1.65;
+  font-size:13px;overflow-wrap:anywhere;color:#4b5a56
+}
+#writeStatus strong,.verification { display:flex;align-items:center;gap:6px;color:#117961 }
+#writeStatus strong { font-weight:600;margin-bottom:4px }
+#writeStatus .warning { color:#a25a18 }
+#writeStatus .write-scope { margin-top:8px;padding-top:7px;border-top:1px solid #dae5e0;color:var(--ink) }
+#writeStatus .cover-review { margin-bottom:0;padding-top:10px;border-top:1px solid #dae5e0 }
+#writeStatus .crop-pair { gap:7px }
+#writeStatus p + p { margin-top:5px }
+#writeStatus svg.icon { width:15px }
+.verification { margin-top:4px;font-size:12px;align-items:flex-start }
+.verification .icon { margin-top:2px }
+.verification span { min-width:0;overflow-wrap:anywhere }
+#material h3:not(:first-child) { margin:21px 0 8px }
+.cover-pair,.copy-meta { display:flex;gap:8px;margin-top:12px }
+.cover-pair button,.copy-meta button { flex:1;font-size:12px;gap:5px;height:34px;padding:0 7px }
+#material .icon { width:15px }
+#material .original { display:flex;width:100%;justify-content:flex-start;padding:4px 0;font-weight:400;height:42px }
+.original img { width:40px;height:30px;border-radius:4px;object-fit:cover }
+.original span { min-width:0;flex:1;text-align:left;font-size:12px;overflow:hidden;text-overflow:ellipsis }
+.original .icon { color:var(--muted) }
+#browserBar {
+  display:flex;position:absolute;top:66px;left:310px;right:0;gap:5px;padding:0 12px;
+  height:50px;border-bottom:1px solid var(--line);align-items:center;
+}
+#browserBar button { height:30px;padding:0 8px;color:#4c5a57 }
+#pageList {
+  background:#f2f5f4;padding:5px 12px;font-size:13px;min-width:135px;
+  width:clamp(150px,21vw,355px);border:0;color:var(--ink);border-radius:7px;text-overflow:ellipsis;
+}
+#pageList:disabled { opacity:1;appearance:none;cursor:default }
+#pageInfo { color:#815729;font-size:12px;margin:0 8px;overflow:hidden;text-overflow:ellipsis }
+#browserArea.expanded #handoff { display:none }
+#browserArea.expanded #browserBar { left:0 }
+#expandPage { color:#53615c;font-size:13px }
+@media(max-width:1200px) {
+  #saveState { display:none }
+  #draftName { max-width:22vw }
+  .topbar { gap:8px;padding-right:13px }
+}
+.shelf-header {padding-left:96px;-webkit-app-region:drag}
+@media(max-width:1180px){.topbar #draftName {max-width:17vw}}
+
+#updateNotice {height:29px;padding:0 10px;gap:4px;background:var(--green-soft);color:#076953;font-size:13px}
+#updateNotice:hover {background:#dcf0e8}
+#updateNotice .icon {width:15px;height:15px}
+#updatePanel {width:min(450px,94vw)}
+#updatePanel[open] {display:flex;flex-direction:column}
+/* Keep the unsaved form mounted, but show just one dialog and one backdrop. */
+body:has(#updatePanel[open]) #modal.shelf-dialog {visibility:hidden}
+body:has(#updatePanel[open]) #modal.shelf-dialog::backdrop {background:transparent}
+#updatePanel .dialog-head {gap:13px;padding:23px 16px 18px 24px}
+#updatePanel h2 {font-weight:600;overflow-wrap:anywhere}
+#updateMeta {margin-top:4px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+#updateClose {align-self:flex-start}
+#updatePanel section {min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:0 24px}
+#updateNotes,#updateMessage {line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:12px}
+#updateMessage.problem {color:var(--control-error)}
+#updateLinks {display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#updateLinks button {font-size:13px;color:var(--green);padding:0;height:24px}
+#updateLinks #refreshRelease {color:var(--muted)}
+#updateLinks button:hover {background:transparent;text-decoration:underline}
+#updateLinks .icon {width:14px;height:14px}
+#updateButtons {display:flex;align-items:center;gap:3px;flex-wrap:wrap;padding:15px 24px;border-top:1px solid var(--line)}
+#updateButtons [data-update="skip"] {font-size:13px;color:var(--muted);padding:0 7px;margin-left:-7px}
+#updateButtons [data-update="reveal"]:not(.primary) {margin-right:auto;order:-1;color:var(--green);padding:0}
+#updateMeter {display:flex;gap:13px;align-items:center;margin-bottom:16px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+#updateProgress {flex:1;height:11px;min-width:0;accent-color:var(--green)}

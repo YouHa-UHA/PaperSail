@@ -1,0 +1,91 @@
+#lectureDialog {
+  width:min(1100px,95vw);height:min(810px,92dvh);max-height:92dvh;overflow:hidden;
+  color:var(--ink);background:#fff;
+}
+#lectureDialog[open] {display:grid;grid-template-rows:62px minmax(0,1fr) auto}
+#lectureDialog header,#lectureDialog footer,#lectureDialog nav,.lecture-upload {display:flex;align-items:center;gap:10px}
+#lectureDialog header {border-bottom:1px solid var(--line);padding:0 16px 0 24px}
+#lectureDialog h2 {font-size:18px}
+#lectureDialog header button:not(#lectureClose) {font-size:13px}
+#lectureDialog header .flat:not(#lectureClose) {color:var(--green)}
+.lecture-layout {display:grid;grid-template-columns:minmax(340px,40%) minmax(0,1fr);min-height:0}
+.lecture-layout form,#lecturePreview {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cad7d2 transparent}
+.lecture-layout form {padding:20px 24px;color:#3f514a}
+.lecture-layout label {display:block;font-size:13px;font-weight:500;margin-bottom:14px}
+.lecture-layout label em {font-style:normal;color:#ae531d}
+.lecture-layout input[type=text],.lecture-layout textarea {
+  display:block;width:100%;border:1px solid #d7e0dc;border-radius:7px;padding:8px 10px;margin:6px 0 0;
+  outline:none;line-height:1.5;color:#192922;font-size:14px;font-weight:400;
+}
+.lecture-layout input:focus,.lecture-layout textarea:focus {border-color:var(--green);box-shadow:0 0 0 2px var(--green-soft)}
+.lecture-layout form ::placeholder {color:var(--muted)}
+.lecture-pair {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.lecture-upload {margin-bottom:18px}
+.lecture-upload button:first-of-type {flex:1;color:var(--green);padding:7px 12px;height:auto;font-size:13px;min-height:38px}
+.lecture-upload img {width:34px;height:39px;object-fit:contain;border-radius:3px}
+.lecture-layout details {padding:6px 0}
+.lecture-layout summary {font-weight:550;font-size:14px;cursor:pointer;margin-bottom:12px}
+.lecture-layout summary small {font-weight:400;color:#62756b;margin-left:8px}
+.lecture-layout section:has(> nav) {display:grid;grid-template-rows:auto minmax(0,1fr);background:#edf2f0;min-height:0}
+#lectureDialog nav {padding:12px 22px 8px;gap:3px}
+#lectureDialog nav button {font-size:13px;color:#45564f}
+#lectureDialog nav button[aria-pressed=true] {background:#fff;color:var(--green);box-shadow:0 1px 3px #21402d14}
+#lectureMode {font-size:12px;color:#567064}
+#lectureWork {font-size:12px;color:#60726b}
+#lectureWork.invalid {color:#a84620}
+#lectureDialog #lectureRetry {color:#a84620;text-decoration:underline}
+#lectureDialog #lectureAbandon {font-size:13px;color:#9d3c15}
+#lectureDialog footer:has(#lectureAbandon:not([hidden])) #lectureCancel {display:none}
+#lectureDialog footer .push {flex-grow:1;min-width:0}
+#lectureDialog footer button {flex-shrink:0}
+#lectureDialog .lecture-upload .outline {border-style:dashed}
+#lectureDialog .lecture-upload .outline:has(img:not([hidden])) {border-style:solid}
+#lecturePreview {padding:12px 24px 24px}
+#lecturePreview > article {width:min(100%,390px);background:#fff;padding:24px 16px;margin:0 auto;border-radius:14px}
+#lecturePreview > .lecture-empty {text-align:center;margin:20% auto;color:#698078;line-height:1.9}
+.lecture-cover-preview {background:white;padding:20px;border-radius:14px;box-shadow:0 2px 8px #1d352907}
+.lecture-cover-preview figure {margin:0}
+.lecture-cover-preview img {display:block;width:100%;height:auto}
+.lecture-cover-preview figcaption {font-size:12px;color:#687972;margin-top:7px}
+.lecture-cover-preview > div {display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:24px;margin-top:18px;padding-top:19px;border-top:1px solid #e4e9e7}
+.lecture-cover-preview h3 {font-size:18px;line-height:1.55;display:block;overflow-wrap:anywhere}
+.lecture-cover-preview p {color:#5b6b64;font-size:14px;line-height:1.8;margin-top:12px;overflow-wrap:anywhere;white-space:pre-line}
+#lectureDialog footer {padding:15px 24px;border-top:1px solid var(--line)}
+#lectureStatus {font-size:13px;color:#63716d;overflow-wrap:anywhere}
+#lectureStatus.invalid {color:#aa4212}
+.art-preview:has(#artDates:not([hidden])) {align-content:start;grid-template-rows:repeat(4,max-content);gap:12px}
+.art-preview:has(#artDates:not([hidden])) .art-follow {grid-row:1}
+#artDates {grid-row:2;grid-column:1/-1;padding:14px 16px;border-radius:10px;background:#fff;color:#344c45;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+#artDates h3 {font-size:14px;color:#253730}
+#artDates label {display:flex;gap:9px;margin-top:9px;align-items:baseline;cursor:pointer}
+#artDates small {margin-left:8px;font-size:12px;color:var(--green)}
+#artDates mark {background:#fff0c1;border-radius:2px;color:#7b4309}
+#artDates p {margin:6px 0;color:#60756d}
+#artDates #artDigestResult {padding:8px 12px;border-radius:6px;background:#edf7f2;color:#145940}
+#artDates h3 ~ details {margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+#artDates summary {font-weight:550;cursor:pointer;color:var(--green)}
+#artDates button {display:flex;width:100%;gap:8px;padding:7px 8px;margin-top:4px;height:auto;align-items:baseline;text-align:left;justify-content:flex-start;white-space:normal;line-height:1.6;font-size:13px}
+#artDates button span:first-child {color:var(--green);flex-shrink:0}
+#artDates button[aria-pressed=true] {background:var(--green-soft);box-shadow:inset 0 0 0 1px var(--green)}
+#artDates button[aria-pressed=true] span:first-child::after {content:' · 已选'}
+@media(min-width:761px){.art-preview:has(#artDates:not([hidden])) figure img {max-height:158px}}
+@media(max-width:800px) {
+  #lectureDialog[open] {display:flex;flex-direction:column;overflow:auto}
+  .lecture-layout {display:flex;flex-direction:column;min-height:auto}
+  #lectureDialog header,#lectureDialog footer {background:#fff;position:sticky;z-index:1;padding:9px 12px}
+  #lectureDialog header {top:0}
+  #lectureDialog footer {bottom:0}
+  #lectureStatus {font-size:12px}
+  .lecture-layout form {padding:16px}
+  #lecturePreview {max-height:520px;padding:10px}
+  .lecture-cover-preview {padding:12px}
+  .lecture-cover-preview > div {gap:12px}
+  .lecture-cover-preview h3 {font-size:15px}
+}
+@media(max-width:640px) {
+  #lectureDialog header,#lectureDialog footer {flex-wrap:wrap;gap:4px}
+  #lectureDialog .edition-name {display:none}
+  #lectureDialog #lectureStatus {flex-basis:100%}
+  #lectureDialog .lecture-pair {gap:8px}
+  #lectureDialog nav {padding-inline:10px;flex-wrap:wrap}
+}

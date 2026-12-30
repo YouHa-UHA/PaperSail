@@ -1,0 +1,13 @@
+# Keep shared files and embedded example hashes stable across checkouts.
+* text=auto eol=lf
+extension/sample.js text eol=lf
+extension/union-sample.js text eol=lf
+desktop/papersail text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.icns binary
+*.ico binary

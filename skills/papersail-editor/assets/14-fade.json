@@ -1,0 +1,9 @@
+{
+  "type": "interactive",
+  "effect": "fade",
+  "pictures": [
+    "a",
+    "b",
+    "c"
+  ]
+}

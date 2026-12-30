@@ -1,0 +1,115 @@
+dialog.papersail-crop {
+  width: min(616px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  box-sizing: border-box;
+  margin: auto;
+  padding: 22px 24px;
+  border: 1px solid #e1e6e5;
+  border-radius: 14px;
+  color: #202927;
+  background: #fff;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  box-shadow: 0 16px 52px #13272626;
+}
+.papersail-crop::backdrop { background: rgb(18 28 28 / 42%); }
+.papersail-crop .papersail-crop-header,
+.papersail-crop .papersail-crop-zoom,
+.papersail-crop .papersail-crop-actions,
+.papersail-crop .papersail-crop-help {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.papersail-crop .papersail-crop-header {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.papersail-crop .papersail-crop-header h2 { font: inherit; font-size: 17px; font-weight: 650; margin: 0; }
+.papersail-crop .papersail-crop-header span { color: #667571; font-variant-numeric: tabular-nums; }
+.papersail-crop .papersail-crop-stage {
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  width: 100%;
+  aspect-ratio: 2.35;
+  background: #f3f5f5;
+  box-shadow: 0 0 0 1px #dce2e2;
+  margin: 0 auto;
+}
+.papersail-crop .papersail-crop-stage.square {
+  aspect-ratio: 1;
+  width: min(100%, clamp(188px, 100dvh - 280px, 396px));
+}
+.papersail-crop .papersail-crop-stage img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  max-height: none;
+  height: auto;
+  pointer-events: none;
+  border-radius: 0;
+}
+.papersail-crop .papersail-crop-stage.dragging { cursor: grabbing; }
+.papersail-crop .papersail-crop-stage.dragging::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #fff9 1px, transparent 1px) 0 0 / calc(100% / 3) 100%,
+              linear-gradient(to bottom, #fff9 1px, transparent 1px) 0 0 / 100% calc(100% / 3);
+  pointer-events: none;
+}
+.papersail-crop .papersail-crop-help {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  color: #687672;
+  font-size: 12px;
+  margin-top: 10px;
+  gap: 3px 10px;
+}
+.papersail-crop .papersail-crop-zoom { margin: 21px 0; gap: 16px; }
+.papersail-crop .papersail-crop-zoom input {
+  flex: 1;
+  min-width: 40px;
+  width: auto;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #087e66;
+}
+.papersail-crop .papersail-crop-zoom output { min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
+.papersail-crop .papersail-crop-error:not(:empty) {
+  font-size: 13px;
+  color: #aa3e26;
+  margin-bottom: 12px;
+}
+.papersail-crop .papersail-crop-actions { border-top: 1px solid #e6eaea; padding-top: 17px; }
+.papersail-crop .papersail-crop-actions button {
+  font: inherit;
+  padding: 0 15px;
+  height: 35px;
+  color: #354340;
+  cursor: pointer;
+  background: white;
+  border: 1px solid #dbe1e0;
+  border-radius: 7px;
+}
+.papersail-crop .papersail-crop-actions button:hover { background: #f2f6f5; }
+.papersail-crop .papersail-crop-actions [data-reset] { margin-right: auto; border-color: transparent; }
+.papersail-crop .papersail-crop-actions [data-confirm] { background: #087e66; border-color: #087e66; color: #fff; }
+.papersail-crop .papersail-crop-actions [data-confirm]:hover { background: #076651; }
+.papersail-crop .papersail-crop-actions [data-confirm]:disabled { opacity: .55; cursor: default; }
+.papersail-crop :focus-visible { outline: 2px solid #087e66; outline-offset: 3px; }
+@media (max-width: 450px) {
+  dialog.papersail-crop { padding: 16px; }
+  .papersail-crop .papersail-crop-actions { gap: 6px; }
+  .papersail-crop .papersail-crop-actions button { padding: 0 10px; }
+}
+.papersail-crop .papersail-crop-help [data-focus] { font-size:12px; padding:0 10px; height:30px; color:var(--green,#087e66); border:1px solid #c9dfd6; border-radius:7px }
+.papersail-crop .papersail-crop-help [data-focus][aria-pressed="true"] { background:var(--green-soft,#eaf6f1); border-color:var(--green,#087e66) }
+.papersail-crop .papersail-crop-stage.picking { cursor:crosshair }
+.papersail-crop .papersail-crop-focus { position:absolute; transform:translate(-50%,-50%); width:24px; height:24px; border:2px solid white; border-radius:50%; box-shadow:0 0 0 1px #132b2880,0 1px 6px #132b2870; pointer-events:none }
+.papersail-crop .papersail-crop-focus::after { content:""; position:absolute; inset:7px; background:#fb773f; border-radius:50% }
+.papersail-crop .papersail-crop-size { margin-left:auto; font-variant-numeric:tabular-nums }

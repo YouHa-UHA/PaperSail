@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "纸帆 · 推文工作台",
+  "description": "在本地制作公众号图文，核对账号与原题后，可将标题、摘要、正文、配图和两种比例的封面一起填入微信编辑页。",
+  "version": "3.0.0",
+  "version_name": "3.0.0",
+  "permissions": ["scripting"],
+  "host_permissions": ["https://mp.weixin.qq.com/*"],
+  "background": { "service_worker": "background.js" },
+  "icons": { "16": "assets/16.png", "32": "assets/32.png", "48": "assets/48.png", "128": "assets/128.png" },
+  "action": { "default_title": "打开纸帆推文工作台" }
+}

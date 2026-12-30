@@ -1,0 +1,31 @@
+name: 使用问题
+description: 提供可用虚构样稿复现的问题
+body:
+  - type: markdown
+    attributes:
+      value: 请勿附上登录资料、真实投稿、诊断 JSON、二维码和后台网址。安全问题请先阅读 SECURITY.md。
+  - type: input
+    id: system
+    attributes:
+      label: 纸帆版本、macOS 版本与处理器
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: 在哪里遇到
+      options: [稿件库, 正文与版式, 图片与封面, 导入导出, AI 连接, 微信编辑页, 草稿重开, 手机预览, 安装或其他]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 从哪篇示例开始，依次做了什么
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 原本希望看到什么，实际出现了什么
+    validations:
+      required: true

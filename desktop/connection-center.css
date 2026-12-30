@@ -1,0 +1,80 @@
+#modal.connect-ui {width:min(742px,94vw);max-height:94dvh}
+.connect-ui #dialogBody {padding:0;overflow:auto}
+.connect-ui #dialogFoot {padding:12px 19px}
+.connect-ui button {font-size:13px}
+.connect-ui .icon {width:16px;height:16px;flex:none}
+.link-body {display:grid;grid-template-columns:199px minmax(0,1fr);border-top:1px solid var(--line);height:clamp(404px,58dvh,460px)}
+.link-body nav {padding:17px 12px;background:#f7f9f8;overflow-y:auto;border-right:1px solid var(--line)}
+.link-body nav button {height:42px;width:100%;display:flex;justify-content:space-between;align-items:center;
+  padding:0 12px;gap:6px;color:#334440;margin-bottom:3px}
+.link-body nav button[aria-pressed=true] {background:#dfeee8;color:#06634f;font-weight:600}
+.link-body nav small {font-weight:400;color:#536761;font-size:12px}
+.link-body nav .match {color:#08725a}
+.link-body nav hr {border:0;border-top:1px solid var(--line);margin:12px}
+#connectionPanel {padding:22px 26px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.connect-heading,.connect-actions,.config-code>div {display:flex;align-items:center;gap:9px}
+.connect-heading {margin:0 0 16px}
+#connectionPanel h3 {font-size:19px;font-weight:600;margin:0}
+.connect-chip {font-size:12px;padding:3px 8px;border-radius:6px;background:#f0f3f2;color:#546861}
+.connect-chip.verified {color:var(--green);background:#e8f6ef}
+#connectionPanel p {font-size:13px;line-height:1.7;color:#52635d;margin:9px 0}
+#connectionPanel p.connect-intro {font-size:14px;color:#394e48}
+#connectionPanel .access-note {font-size:12px;margin-top:16px}
+.verified-summary {background:#f5f8f7;border-radius:9px;padding:15px 17px;margin:17px 0}
+.verified-summary {display:flex;align-items:flex-start;gap:11px;font-size:13px}
+.verified-summary .icon {color:var(--green);margin-top:1px;width:18px;height:18px}
+.verified-summary small {display:block;color:#5f706c;margin-top:4px;font-size:12px;line-height:1.5}
+.verified-summary {background:#eef8f3;color:#09644f}
+.connect-actions {margin:13px 0 10px}
+#connectionPanel .disconnect {padding:0 5px;color:#925037}
+#connectionPanel button {height:33px;padding:0 14px}
+#connectionPanel .outline {color:var(--green)}
+#connectionPanel details {border-top:1px solid var(--line);padding:10px 0}
+#connectionPanel .advanced {margin-top:17px;padding-top:14px}
+#connectionPanel summary {cursor:pointer;font-size:13px;color:#485b56}
+#connectionPanel summary small {float:right;color:#60706c}
+.connect-ui pre,.connect-ui code {font:12px/1.65 ui-monospace,Menlo,monospace}
+.connect-ui pre {white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;margin:0;background:#f6f8f7;
+  border-radius:6px;padding:11px 13px;color:#263936;max-height:240px;overflow:auto;tab-size:2}
+.config-code>div {justify-content:space-between;font-size:13px;margin:14px 0 7px}
+#connectionPanel .config-code button {height:28px;font-size:12px}
+#connectionReport {padding:10px 24px;font-size:13px;line-height:1.6;overflow-wrap:anywhere;background:#edf7f3}
+#connectionReport.problem {background:#fff4e8;color:#894916}
+#modal.quick-help {width:min(508px,94vw)}
+.quick-help details {border-top:1px solid var(--line);padding:15px 0}
+.quick-help summary {display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:550;font-size:14px}
+.quick-help summary::-webkit-details-marker {display:none}
+.quick-help summary .icon {color:var(--green);width:18px;height:18px}
+.quick-help summary .icon:last-child {margin-left:auto;color:#768781}
+.quick-help details[open] summary .icon:last-child {transform:rotate(90deg)}
+.quick-help p {font-size:13px;line-height:1.8;margin:11px 6px 0 28px;color:#52635d}
+.quick-help .outline {font-size:13px;color:var(--green);margin:12px 0 0 28px}
+#connectionPanel h4 {margin:0 0 6px;font-size:15px;line-height:1.55;font-weight:550}
+.connect-steps {list-style:none;counter-reset:setup;margin:16px 0;padding:0}
+.connect-steps li {display:flex;gap:11px;align-items:start;counter-increment:setup;font-size:14px;line-height:1.5}
+.connect-steps li+li {margin-top:13px}
+.connect-steps li:before {content:counter(setup);flex:none;border-radius:50%;width:23px;line-height:23px;text-align:center;background:#e7f4ee;color:#08664f;font-size:13px;font-weight:600}
+.connect-steps small {display:block;color:#546961;font-size:13px;margin-top:3px;line-height:1.6}
+#connectionPanel .host-link,#copyResult {color:#006b56}
+#copyResult:not(:empty) {margin:10px 0;font-size:13px}
+#connectionPanel .connect-actions {flex-wrap:wrap}
+.connect-error {display:flex;align-items:start;gap:10px;background:#fff5e7;padding:15px;border-radius:9px;color:#8f4717}
+.connect-error .icon {margin-top:2px}
+#connectionPanel .connect-error p {margin:4px 0 0;color:#793f12;overflow-wrap:anywhere}
+#connectionPanel summary {padding-block:3px}
+#connectionPanel .verify-help {padding-block:10px 5px;margin-top:15px}
+#connectionPanel .advanced {padding-block:9px;margin-top:10px}
+#connectionPanel .access-note {margin:13px 0 0;line-height:1.65;color:#51675f}
+.connect-ui summary:focus-visible,.quick-help summary:focus-visible {outline:2px solid var(--green);outline-offset:4px;border-radius:3px}
+.help-lead {font-size:14px;color:#445b53;line-height:1.7;margin-bottom:18px}
+.quick-help .answers b {font-weight:550;color:#263e35;margin-right:10px}
+.quick-help .answers p {line-height:1.68;margin-top:9px}
+.quick-help #dialogBody {overflow:auto;overscroll-behavior:contain}
+.help-version {border-top:1px solid var(--line);padding-top:15px;color:#62736c;font-size:12px}
+@media(max-height:700px) {
+  #connectionPanel {padding:17px 24px}
+  .connect-heading {margin-bottom:12px}
+  .connect-ui #dialogFoot {padding-block:9px}
+}
+
+#connectionPanel p.recovery-note {padding:10px 12px;color:#654614;background:#fff7e8;border-radius:8px;margin:0 0 14px}

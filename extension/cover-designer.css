@@ -1,0 +1,217 @@
+/* Two actual export canvases. The workspace scales them, never the source pixels. */
+#cdResume {width:min(480px,90vw);padding:24px;color:var(--ink)}
+#cdResume h2 {font-size:18px}
+#cdResume p {font-size:14px;line-height:1.8;margin:12px 0;color:#435853}
+#cdResume small {display:block;overflow-wrap:anywhere;max-height:6em;overflow:auto;color:var(--green)}
+#cdResume footer {display:flex;align-items:center;gap:8px;margin-top:20px}
+#cdResume #cdForget {color:#a74323}
+#coverDesigner {
+  --cd-dim:#60716b; --cd-edge:#e1e6e4; --cd-paper:#f5f4f0;
+  width:100vw; height:100dvh; max-width:none; max-height:none; margin:0;
+  border:0; border-radius:0; background:#fff; font-size:13px; overflow:hidden;
+}
+#coverDesigner[open] { display:grid; grid-template-rows:auto minmax(0,1fr) }
+#coverDesigner :where(header,.cd-line,.cd-pair,.cd-apply,.cd-tick,.cd-apply label,.cd-align,.cd-tabs,.cd-tools,.cd-presets,.cd-color,.cd-film,#cdRoll,.cd-sources) { display:flex; align-items:center; gap:8px }
+#coverDesigner header { border-bottom:1px solid var(--cd-edge); padding:0 24px; height:66px; gap:10px; white-space:nowrap; user-select:none; -webkit-app-region:drag }
+body:has(#browserHeader) #coverDesigner header { padding-left:96px }
+#coverDesigner header .brand { margin-right:14px }
+#coverDesigner header button { -webkit-app-region:no-drag }
+#coverDesigner h2 { font-size:17px; font-weight:650; margin:0 }
+#coverDesigner h3 { font-size:14px; margin:0; padding:0; font-weight:600 }
+#coverDesigner .cd-article { font-size:15px; font-weight:500; overflow:hidden; text-overflow:ellipsis; margin-left:12px; max-width:36vw }
+#coverDesigner .cd-working { font-size:12px; color:var(--cd-dim) }
+#coverDesigner :is(#cdUndo,#cdRedo) { padding:0; width:33px; height:33px; color:var(--cd-dim) }
+#coverDesigner #cdSave { margin-left:10px; font-weight:550 }
+#coverDesigner .cd-main { display:grid; min-height:0; grid-template-columns:minmax(0,1fr) clamp(298px,25%,355px) }
+#coverDesigner .cd-preview {
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto auto; min-width:0; min-height:0;
+  background:var(--cd-paper);
+}
+#coverDesigner .cd-tools { background:#fbfcfb; padding:0 20px; border-bottom:1px solid var(--cd-edge); height:56px; gap:5px; flex:none; min-width:0 }
+#coverDesigner .cd-tools button { padding:0 12px; font-size:14px }
+#coverDesigner .cd-tools [aria-pressed=true] { background:#dff1e9; color:#125949 }
+#coverDesigner #cdView { border:none; background:transparent; padding:4px; min-width:0; font-size:13px }
+#coverDesigner .cd-presets { display:grid; grid-template-columns:repeat(3,1fr); margin:14px 0 12px }
+#coverDesigner .cd-presets button {
+  border:1px solid var(--cd-edge); background:white; color:#3b4b46;
+  padding:0 7px; border-radius:8px; font-size:13px;
+}
+#coverDesigner .cd-presets button:hover { border-color:#7caf9f }
+#coverDesigner .cd-presets span { width:18px; height:18px; border-radius:50%; border:1px solid #162e2414 }
+#coverDesigner .cd-style-scope { display:flex; align-items:center; gap:6px; color:var(--cd-dim); font-size:12px }
+#coverDesigner .cd-stage { display:grid; place-items:center; min-height:0; min-width:0; container-type:size; margin:5px clamp(15px,2vw,36px) }
+#coverDesigner .cd-boards {
+  --gap:clamp(18px,1.7vw,32px);
+  display:grid; grid-template-columns:minmax(0,2.35fr) minmax(0,1fr); gap:var(--gap); align-items:center;
+  width:min(calc(100cqw - 20px),calc((100cqh - 68px)*3.35 + var(--gap)));
+}
+#coverDesigner .cd-sheet { min-width:0 }
+#coverDesigner [data-side] { padding:0; margin:0 0 14px; gap:10px; height:32px; font-size:15px; font-weight:600 }
+#coverDesigner [data-side] span { font-weight:500 }
+#coverDesigner [data-side] small { color:#778982; font-size:12px; font-weight:400 }
+#coverDesigner [data-side]:hover { background:transparent; color:var(--green) }
+#coverDesigner .cd-frame { position:relative }
+#coverDesigner .cd-stage canvas {
+  display:block; width:100%; height:auto; touch-action:none;
+  cursor:grab; box-shadow:0 2px 4px #20291508,0 8px 22px #20372f0d; border-radius:2px;
+}
+#coverDesigner .cd-artboard { outline:2px solid var(--green); outline-offset:2px }
+#coverDesigner .cd-artboard i {
+  position:absolute; display:block; pointer-events:none; width:12px; height:12px;
+  background:#fff; border-radius:3px; border:2px solid var(--green);
+}
+#coverDesigner .cd-artboard i:nth-of-type(1) { top:-9px; left:-9px }
+#coverDesigner .cd-artboard i:nth-of-type(2) { top:-9px; right:-9px }
+#coverDesigner .cd-artboard i:nth-of-type(3) { bottom:-9px; left:-9px }
+#coverDesigner .cd-artboard i:nth-of-type(4) { bottom:-9px; right:-9px }
+#coverDesigner .cd-boards[data-view=single][data-active=wide] { grid-template-columns:minmax(0,4fr) minmax(0,1fr); width:min(calc(100cqw - 20px),calc((100cqh - 68px)*2.9375 + var(--gap))) }
+#coverDesigner .cd-boards[data-view=single][data-active=square] { grid-template-columns:minmax(0,1fr) minmax(0,2fr); width:min(calc(100cqw - 20px),calc((100cqh - 68px)*1.5 + var(--gap))) }
+#coverDesigner .cd-boards[data-view=single] [aria-pressed=false] :is(small,span) { display:none }
+#coverDesigner :is(.cd-outline,.cd-guide) { position:absolute; pointer-events:none }
+#coverDesigner .cd-outline { outline:1px solid #f9fffc; box-shadow:0 0 0 2px #00684baa; border-radius:1px }
+#coverDesigner .cd-guide { background:#ffbf7b; box-shadow:0 0 0 .75px #55382088 }
+#coverDesigner [data-guide="x"] { width:1px; top:-6px; bottom:-6px }
+#coverDesigner [data-guide="y"] { height:1px; left:-6px; right:-6px }
+#coverDesigner .cd-stage canvas:active { cursor:grabbing }
+#coverDesigner .cd-stage canvas:focus-visible { outline:2px solid var(--green); outline-offset:4px }
+#coverDesigner .cd-readout {
+  font-size:12px; text-align:center; color:var(--cd-dim); line-height:1.65;
+  padding:6px 10px 16px; min-height:35px; font-variant-numeric:tabular-nums;
+}
+#coverDesigner .cd-film { padding:12px clamp(12px,1.5vw,24px); border-top:1px solid var(--cd-edge); min-width:0; background:#fff; gap:14px }
+#coverDesigner #cdTray { padding:0; font-size:14px; font-weight:600 }
+#coverDesigner #cdTray svg { color:var(--cd-dim); width:15px }
+#coverDesigner #cdTray[aria-expanded=false] svg { transform:rotate(180deg) }
+#coverDesigner #cdRoll { padding:6px 5px; min-width:0; max-width:100%; overflow:auto; scrollbar-width:thin; gap:12px }
+#coverDesigner .cd-sources { gap:12px }
+#coverDesigner :is(.cd-sources button,#cdImport,#cdMore) {
+  height:clamp(48px,8vh,83px); width:clamp(85px,8vw,144px); padding:0; border-radius:7px;
+  border:1px solid var(--cd-edge); overflow:hidden; flex:none;
+}
+#coverDesigner .cd-sources img { width:100%; height:100%; object-fit:cover; min-width:0; min-height:0 }
+#coverDesigner #cdImport { order:-1; flex-direction:column; background:#fafbf9; color:var(--cd-dim); gap:3px; font-size:12px }
+#coverDesigner #cdImport:hover { color:var(--green); border-color:var(--green) }
+#coverDesigner #cdDiscard { color:#86503c; margin-left:auto; font-size:12px; padding:0 5px }
+#coverDesigner :is(.cd-presets,.cd-sources) button[aria-pressed="true"] { border-color:var(--green); box-shadow:0 0 0 1px var(--green); color:var(--green) }
+#coverDesigner .cd-panel { display:grid; grid-template-rows:auto minmax(0,1fr) auto; border-left:1px solid var(--cd-edge); min-height:0; min-width:0 }
+#coverDesigner .cd-tabs { padding:0 22px; border-bottom:1px solid var(--cd-edge); gap:10px; justify-content:space-between; height:56px }
+#coverDesigner .cd-tabs button { padding:0 3px; border-radius:0; color:var(--cd-dim); height:100%; font-size:14px; border-bottom:3px solid transparent; background:none }
+#coverDesigner .cd-tabs button:is([aria-pressed="true"],:hover) { color:var(--green); border-color:currentColor; font-weight:600 }
+#coverDesigner .cd-scroll { overflow:auto; scrollbar-width:thin; overscroll-behavior:contain; padding:22px 24px }
+#coverDesigner #cdScope { font-size:18px }
+#coverDesigner #cdScopeNote { margin:6px 0 21px; font-size:13px }
+#coverDesigner [data-section=photo] { border-bottom:1px solid var(--cd-edge); padding-bottom:13px; margin-bottom:18px }
+#coverDesigner [data-section=photo] .cd-line { margin-top:9px }
+#coverDesigner [data-section=photo] .cd-tick { padding:0 }
+#coverDesigner .cd-line { justify-content:space-between; min-height:26px }
+#coverDesigner .cd-line .flat { height:26px; font-size:12px; color:var(--green); padding:0 4px }
+#coverDesigner .cd-line [for=cdHeading] { font-size:15px; font-weight:600 }
+#coverDesigner :is(textarea,.input) { margin-top:6px; width:100%; padding:7px 10px }
+#coverDesigner textarea { min-height:56px; max-height:175px; resize:vertical; font-size:14px }
+#coverDesigner #cdHeading { margin-top:11px }
+#coverDesigner .cd-label { display:block; margin-top:14px; min-width:0 }
+#coverDesigner .cd-tick { padding-top:9px; font-size:13px; color:var(--cd-dim) }
+#coverDesigner input[type=checkbox] { margin:0; width:15px; height:15px; flex-shrink:0 }
+#coverDesigner hr { border:none; border-top:1px solid var(--cd-edge); margin:17px 0 }
+#coverDesigner .cd-select { display:block; flex:1; min-width:0 }
+#coverDesigner select.input { height:36px; line-height:1.4 }
+#coverDesigner .cd-align { border:1px solid var(--cd-edge); padding:3px; border-radius:8px; gap:3px; margin:13px 0 9px }
+#coverDesigner .cd-align button { flex:1; border-radius:5px; height:26px; color:var(--cd-dim) }
+#coverDesigner .cd-align button[aria-pressed="true"] { background:var(--green-soft); color:var(--green) }
+#coverDesigner .cd-range { display:grid; align-items:center; grid-template-columns:60px minmax(0,1fr) 50px; gap:6px; min-height:32px }
+#coverDesigner input[type=range] { width:100%; margin:0; cursor:ew-resize; height:5px }
+#coverDesigner .cd-value { display:flex; border:1px solid #d5dfda; border-radius:7px; height:31px; align-items:center; justify-content:flex-end; gap:4px; padding-inline:7px; font-size:12px; color:var(--muted) }
+#coverDesigner .cd-value:focus-within { border-color:var(--green); box-shadow:var(--control-ring) }
+#coverDesigner .cd-value input { border:0; background:none; padding:0; outline:0; width:100%; text-align:right; font-variant-numeric:tabular-nums; font-size:13px; color:var(--ink) }
+#coverDesigner .cd-value input::-webkit-inner-spin-button { appearance:none }
+#coverDesigner .cd-range:has(.cd-value) { grid-template-columns:minmax(0,1fr) 63px; gap:2px 14px; margin:0 0 11px }
+#coverDesigner .cd-range:has(.cd-value) > label:first-child { grid-column:1 / -1; font-weight:500 }
+#coverDesigner output { text-align:right; font-size:12px; color:var(--cd-dim); font-variant-numeric:tabular-nums }
+#coverDesigner .cd-color { height:44px; gap:10px }
+#coverDesigner .cd-color span { margin-left:auto; font-size:12px; color:var(--cd-dim); font-variant-numeric:tabular-nums }
+#coverDesigner input[type=color] { cursor:pointer; appearance:none; border-radius:7px; padding:2px; border:1px solid var(--cd-edge); background:white; height:30px; width:54px }
+#coverDesigner input[type=color]::-webkit-color-swatch-wrapper { padding:0 }
+#coverDesigner input[type=color]::-webkit-color-swatch { border:0; border-radius:4px }
+#coverDesigner :is(#cdCopy,#cdPick,#cdCenter) { width:100%; margin-top:6px; color:var(--green); border-color:#96c6b8 }
+#coverDesigner #cdCenter { margin-bottom:18px }
+#coverDesigner :is(#cdDecor,#cdPhotoPosition) { margin-top:10px }
+#coverDesigner :is(.cd-add,.cd-layer-actions,.cd-layer,.cd-template) { display:flex; align-items:center; gap:6px; min-width:0 }
+#coverDesigner .cd-add { margin:0 0 12px }
+#coverDesigner .cd-add:last-child { margin:10px 0 0 }
+#coverDesigner .cd-add button { height:32px; gap:4px; flex:1; color:var(--green); padding:0 5px }
+#coverDesigner .cd-add svg { width:14px }
+#coverDesigner #cdLayers { max-height:150px; overflow:auto; position:relative; scrollbar-width:thin; padding:3px; border:1px solid var(--cd-edge); border-radius:9px }
+#coverDesigner #cdLayers button { height:32px; font-size:12px }
+#coverDesigner [data-main-heading] { width:100%; padding:0 8px 0 10px; color:var(--cd-dim); justify-content:space-between }
+#coverDesigner [data-main-heading] svg { width:14px }
+#coverDesigner .cd-layer { border-radius:6px }
+#coverDesigner .cd-layer:has([aria-pressed=true]) { background:var(--green-soft); color:var(--green) }
+#coverDesigner :is([data-layer],[data-use-template]) { flex:1; justify-content:flex-start; gap:9px; padding:0 9px; min-width:0 }
+#coverDesigner :is([data-layer],[data-use-template]) span { overflow:hidden; text-overflow:ellipsis }
+#coverDesigner [data-layer] i { width:17px; height:14px; border-radius:3px; flex:none; background:var(--swatch); box-shadow:inset 0 0 0 1px #22382825 }
+#coverDesigner [data-layer] i[data-kind="ellipse"] { border-radius:50%; width:15px; margin-inline:1px }
+#coverDesigner [data-layer] i[data-kind="text"] { font:600 16px Georgia,serif; line-height:14px; background:none; box-shadow:none; color:inherit }
+#coverDesigner :is([data-toggle-layer],[data-remove-template],.cd-layer-actions button) { min-width:30px; padding:0 5px; height:30px; color:var(--cd-dim); position:relative }
+#coverDesigner :is(.cd-layer-actions,.cd-layer,.cd-template) svg { width:16px }
+#coverDesigner .cd-layer[data-hidden=true] [data-layer] { opacity:.46 }
+#coverDesigner .cd-layer[data-hidden=true] [data-toggle-layer]::after { content:""; position:absolute; width:19px; height:1.5px; background:currentColor; transform:rotate(48deg); box-shadow:0 -1px white }
+#coverDesigner .cd-layer-actions { gap:3px; padding:6px 0; margin-bottom:8px; border-bottom:1px solid var(--cd-edge) }
+#coverDesigner .cd-layer-actions [data-layer-action=other] { font-size:12px; margin-left:auto; color:var(--green) }
+#coverDesigner :is([data-layer-action=delete],[data-remove-template]):hover { color:#a74323; background:#fff1eb }
+#coverDesigner #cdLayerText textarea { min-height:54px; margin-bottom:10px }
+#coverDesigner #cdLayerText select { padding-inline:6px; font-size:12px }
+#coverDesigner #cdLayerOptions :is(.cd-pair,#cdLayerShape .cd-select) { margin-bottom:7px }
+#coverDesigner :is(.cd-hint,#cdTemplateStatus) { color:var(--cd-dim); font-size:12px; line-height:1.65; margin:10px 0 }
+#coverDesigner [data-section=templates] .cd-pair { margin:12px 0 6px }
+#coverDesigner #cdTemplateName { min-width:0; height:36px; margin-top:0 }
+#coverDesigner #cdTemplates { border-top:1px solid var(--cd-edge); padding-top:8px; margin-top:12px }
+#coverDesigner .cd-template { gap:2px; margin-bottom:6px }
+#coverDesigner [data-use-template] { height:44px; font-size:12px; color:var(--green); padding-inline:6px }
+#coverDesigner [data-use-template] span { margin-right:auto; color:var(--ink); font-size:13px }
+#coverDesigner [data-use-template] i { display:grid; place-items:center; width:48px; height:28px; border-radius:4px; font:600 15px Georgia,serif; flex-shrink:0 }
+#coverDesigner [data-remove-template][data-confirm] { font-size:12px; color:#a74323 }
+#coverDesigner footer { border-top:1px solid var(--cd-edge); padding:15px 23px; display:grid; gap:7px }
+#coverDesigner .cd-apply { gap:16px; white-space:nowrap; flex-wrap:wrap }
+#coverDesigner .cd-note { color:var(--cd-dim); font-size:12px; line-height:1.6 }
+#coverDesigner .cd-error, #coverDesigner #cdTemplateStatus.cd-error { color:#a74323 }
+@media(max-width:1100px),(max-height:735px) {
+  #coverDesigner .cd-tools { gap:3px; padding-inline:12px }
+  #coverDesigner .cd-tools button { padding-inline:8px; font-size:13px }
+  #coverDesigner .cd-scroll { padding:15px 18px }
+  #coverDesigner footer { padding:10px 18px }
+  #coverDesigner .cd-readout { padding-bottom:9px; min-height:28px }
+  #coverDesigner #cdLayers { max-height:110px }
+  #coverDesigner .cd-range:has(.cd-value) { grid-template-columns:58px minmax(0,1fr) 60px; gap:7px }
+  #coverDesigner .cd-range:has(.cd-value) > label:first-child { grid-column:auto }
+  #coverDesigner .cd-film { gap:9px; padding:8px 13px }
+  #coverDesigner [data-side] { margin-bottom:9px; font-size:14px }
+  #coverDesigner .cd-tools .header-divider { display:none }
+}
+@media(max-width:900px) {
+  #coverDesigner header { gap:5px; padding:0 14px }
+  #coverDesigner header .brand { margin-right:2px }
+  #coverDesigner .cd-tools button { gap:4px; padding-inline:6px }
+  #coverDesigner .cd-tools { padding-inline:8px; gap:2px }
+  #coverDesigner [data-side] small { display:none }
+  #coverDesigner .cd-article { margin-left:3px; font-size:13px }
+}
+@media(max-width:740px),(max-height:485px) {
+  #coverDesigner[open] { display:block; overflow:auto }
+  #coverDesigner header { position:sticky; top:0; z-index:2; background:white; height:52px }
+  #coverDesigner header :is(.brand,.cd-article,.header-divider) { display:none }
+  #coverDesigner .cd-main { display:block }
+  #coverDesigner .cd-stage { height:clamp(158px,34dvh,345px) }
+  #coverDesigner .cd-panel { display:block; border:none }
+  #coverDesigner .cd-scroll { overflow:visible }
+  #coverDesigner .cd-tools button { font-size:12px; padding:0 5px }
+  #coverDesigner footer { position:sticky; bottom:0; background:white }
+  #coverDesigner .cd-apply { margin-right:auto; gap:7px }
+  #coverDesigner :is(.flat,.primary) { padding-inline:8px }
+}
+@media(max-width:525px) {
+  #coverDesigner header h2,#coverDesigner .cd-tools button svg { display:none }
+  #coverDesigner header .cd-working { max-width:68px; white-space:normal; font-size:11px }
+  #coverDesigner #cdSave { margin-left:3px; padding:0 6px }
+  #coverDesigner [data-side] { gap:4px; font-size:13px }
+  #coverDesigner header { gap:0; padding:0 7px }
+}

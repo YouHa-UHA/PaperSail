@@ -1,0 +1,13 @@
+/* Entrances for contributors live together and leave the page tools uncluttered. */
+.intake-links {display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 18px 5px}
+.intake-links button {gap:6px;font-size:13px;padding:0 6px;color:#344c47;border:1px solid var(--line);height:35px}
+.intake-links .icon {width:15px;color:#55756e}
+#aiConnectEntry {color:var(--green)}
+#agentNotice {display:flex;align-items:center;gap:10px;position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:9px 10px 9px 17px;border-radius:10px;z-index:17;color:#fff;background:#193c36;box-shadow:0 8px 26px #102e2a25}
+#agentNotice span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(30vw,400px);font-size:13px}
+#agentNotice b {margin-right:10px;color:#8fe6c6}
+#agentNotice button {color:#beedd9;height:30px;padding:0 7px;font-size:13px}
+#agentNotice button:hover {background:#30564d}
+.browsing #agentNotice {display:none}
+@media(max-width:1180px){#aiConnectEntry .icon {display:none}.topbar #saveState {display:none}}
+@media(max-width:1000px){.intake-links {padding-inline:12px}}

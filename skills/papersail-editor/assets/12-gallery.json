@@ -1,0 +1,9 @@
+{
+  "type": "interactive",
+  "effect": "gallery",
+  "pictures": [
+    "a",
+    "b",
+    "c"
+  ]
+}

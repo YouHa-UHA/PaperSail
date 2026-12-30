@@ -1,0 +1,31 @@
+/* Reserve the Windows caption independently of the library, editor and browser toolbars. */
+:root {
+  --caption:30px;
+  --window-body:calc(100dvh - var(--caption));
+  font-family:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+}
+body {padding-top:var(--caption)}
+body::before {
+  content:"";position:fixed;inset:0 0 auto;height:var(--caption);
+  background:white;box-shadow:inset 0 -1px #eff1f0;
+  -webkit-app-region:drag;z-index:1000;
+}
+#libraryPage {height:var(--window-body)}
+.workspace {height:calc(var(--window-body) - 66px)}
+#browserArea {top:var(--caption)}
+.shelf-header,header.topbar,#browserHeader,
+body:has(#browserHeader) #coverDesigner header {padding-left:20px;-webkit-app-region:no-drag}
+#coverDesigner {top:var(--caption);height:var(--window-body)}
+body dialog:modal:not(#coverDesigner) {
+  inset-block:var(--caption) 0;
+  max-height:calc(var(--window-body) - 16px);
+}
+#modal.connect-ui{max-height:min(94dvh,calc(var(--window-body) - 16px))}
+@media(max-width:1150px){
+  .workspace :is(.left,.right).open {top:calc(var(--caption) + 66px)}
+  header.topbar {padding-inline:14px;gap:6px}
+  #browserBar {gap:3px;padding-inline:6px}
+  #browserBar button{padding-inline:6px}
+  #pageList {width:clamp(135px,17vw,196px)}
+}
+@media(forced-colors:active){body::before{background:Canvas}}

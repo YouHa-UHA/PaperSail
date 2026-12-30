@@ -1,0 +1,21 @@
+#modal.reader{width:min(528px,98vw);height:min(920px,94dvh)}
+#modal.reader .dialog-head{padding:10px 14px 6px 20px;border:0}
+#modal.reader .dialog-head h2{font-size:16px;font-weight:600;color:var(--ink)}
+#proofTools,#proofTools>div{display:flex;align-items:center;gap:2px}
+#proofTools{justify-content:space-between;padding:0 16px 12px;flex-wrap:wrap;gap:7px}
+#proofTools button{font-size:13px;padding:0 9px;height:30px;color:#52635f}
+#proofTools button[aria-pressed=true]{color:#096c56;background:#e7f4ef;font-weight:600}
+#proofSizes small{color:#75817d;margin-left:3px;font-size:12px}
+#modal.reader #dialogBody{flex:1;min-height:0;background:#eef2f1;padding:0;scrollbar-width:none;border-block:1px solid var(--line)}
+.proof-surface{min-height:100%;display:flex;align-items:stretch;justify-content:center;min-width:min(438px,100%)}
+#proofSheet{margin:0 auto;padding:22px 16px;width:430px;flex:none;background:white;box-shadow:0 3px 16px #163f3810;overflow:clip;height:fit-content;min-height:100%}
+#proofImage{margin:auto;padding:24px 16px;width:100%}
+#proofImage img{display:block;width:100%;max-height:58vh;object-fit:contain}
+#proofImage figcaption{text-align:center;margin-top:15px;color:#546662;font-size:13px}
+#modal.reader #dialogFoot{display:none}
+#modal.reader .dialog-head {padding:12px;gap:6px;border:0}
+#modal.reader .dialog-head h2 {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#proofTools {flex:1;padding:0}
+#proofTools button {padding-inline:8px}
+#proofSizes small {margin-right:5px}
+@media(max-width:450px){.proof-surface{justify-content:flex-start;width:fit-content;min-width:100%}#proofImage{width:92vw}#proofTools{padding-inline:10px}}

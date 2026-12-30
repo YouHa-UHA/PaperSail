@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>纸帆 · 组件示例库</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#192f2b;background:#f8f9f6;--ink:#116453;--line:#d9e1db;--sub:#586c66}
+body{max-width:1330px;margin:auto;padding:0 clamp(14px,3vw,46px) 34px}
+button,a{font:inherit;color:inherit;cursor:pointer;border:none;background:none;border-radius:6px;text-decoration:none;padding:6px 10px}
+button:hover,a:hover{background:#e8efeb}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button[aria-pressed=true],a[aria-current=true]{color:var(--ink);background:#dcece5;font-weight:600}
+header,nav a,.row,.sizes{display:flex;align-items:center}
+header{height:80px;gap:17px;border-bottom:1px solid var(--line)}
+.brand{font-size:20px;font-weight:640;letter-spacing:2px;display:flex;align-items:center;gap:11px}
+.brand:before{content:"";width:28px;height:28px;background:center/contain no-repeat url("data:image/png;base64,{{icon}}")}
+h1{font-size:17px;letter-spacing:.05em;font-weight:500;border-left:1px solid #b8c8bf;line-height:1.1;padding-left:17px;margin:0}
+header small{margin-left:auto;font:13px ui-monospace,monospace;color:var(--sub)}
+main{display:grid;grid-template-columns:172px 1fr;gap:clamp(16px,3vw,42px);margin-top:24px}
+nav{min-width:0;padding-right:15px;border-right:1px solid var(--line)}
+nav div{display:grid;gap:1px}
+nav a{gap:14px;padding:4px 10px}
+nav a span,.number{font:12px ui-monospace,monospace;color:#64847a}
+h3{font-weight:500;font-size:13px;color:var(--sub);letter-spacing:.04em;margin:0 0 9px}
+nav h3{padding-left:10px}
+nav h3:not(:first-child){margin-top:20px}
+.row{gap:8px;justify-content:space-between;flex-wrap:wrap}
+h2{font:600 27px/1.4 "Songti SC","STSong",serif;margin:0}
+.number{margin-right:12px;font-size:16px;vertical-align:3px}
+.sizes{color:var(--sub);font-variant-numeric:tabular-nums;gap:2px}
+.sizes span{margin-right:8px;font-size:13px}
+.content,.panes,.stage,.sample,.details{min-width:0}
+.panes{display:grid;grid-template-columns:minmax(350px,1.12fr) minmax(315px,1fr);gap:24px;margin-top:18px}
+.stage{background:#e9efea;overflow:auto;padding:26px 0 25px;border-radius:10px;box-shadow:inset 0 0 0 1px #dae2dd}
+.sample{margin:auto;background:white;padding:22px 16px;box-shadow:0 3px 13px #33483a0d;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#192120;overflow-wrap:anywhere}
+.stage-footer{font-size:13px;color:var(--sub);margin-top:12px}
+.stage-footer button{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.details{display:flex;flex-direction:column}
+.details h3{margin:0 0 5px}
+p{margin:0 0 14px}
+#status{border-left:2px solid #8eac9f;padding-left:12px;font-size:13px;color:var(--sub)}
+#parameters{color:#344e46;font-size:13px}
+code{font:13px/1.6 ui-monospace,monospace;color:var(--ink)}
+#copy{background:#146452;color:white;padding:6px 16px}
+#copy:hover{background:#074d40}
+#tabs{display:flex;gap:2px;font-size:13px}
+textarea{resize:vertical;width:100%;height:302px;padding:14px 16px;font:13px/1.6 ui-monospace,monospace;border-radius:8px;color:#285245;border:1px solid var(--line);background:#fff;margin:11px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#tip{font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+#refs{font-size:12px;color:var(--sub);margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:1030px){main{grid-template-columns:1fr}nav{border:0;padding:0}nav div{display:flex;overflow:auto;gap:4px}nav a{white-space:nowrap;gap:6px}nav h3{display:none}nav h3+div{margin-top:3px}.panes{grid-template-columns:minmax(360px,1.2fr) minmax(300px,1fr)}main{margin-top:12px}}
+@media(max-width:800px){.panes{grid-template-columns:1fr}.stage{padding:14px 0}header{height:60px}.sizes span{display:none}.sizes button{padding:5px 8px}h2{font-size:23px}.details{margin-top:-6px}textarea{height:218px}}
+</style>
+</head>
+<body>
+<header><div class="brand">纸帆</div><h1>组件示例库</h1><small>v{{version}}</small></header>
+<main>
+<nav aria-label="组件列表"><h3>HTML 片段</h3><div id="html"></div><h3>原生组图</h3><div id="interactive"></div></nav>
+<div class="content">
+<div class="row"><h2 id="name"></h2><div class="sizes" aria-label="预览宽度"><span>宽度 · px</span><button>320</button><button aria-pressed="true">390</button><button>430</button></div></div>
+<div class="panes">
+<div><div class="stage"><div class="sample"></div></div>
+<div class="row stage-footer"><span>本地预览 · 两侧各留 16 px</span><button id="reset">重新预览</button></div></div>
+<div class="details">
+<h3>渲染与参数</h3>
+<p id="description"></p><p id="parameters"></p>
+<p id="status"></p>
+<div class="row">
+<div id="tabs"><button data-mode="block">区块</button><button data-mode="html">HTML</button><button data-mode="request">新建参数</button></div>
+<button id="copy">复制代码</button>
+</div>
+<textarea readonly aria-label="组件代码" spellcheck="false"></textarea>
+<div id="tip" role="status"></div>
+<div id="refs"></div>
+</div>
+</div>
+</div>
+</main>
+<script>
+const {examples,photos}=/*DATA*/;
+const $=s=>document.querySelector(s);
+let active,mode='html',width=innerWidth<430?320:390;
+for(const e of examples){
+ const a=document.createElement('a');
+ a.href='#'+e.file.split('.')[0];
+ const n=document.createElement('span');n.textContent=e.number;
+ a.append(n,e.label);
+ $('#'+e.block.type).append(a);
+}
+function preview(){
+ const sample=$('.sample');
+ sample.style.width=width+'px';
+ sample.innerHTML=active.preview.replace(/__frame_([abc])__/g,(_,key)=>photos[key].url);
+ $('.stage').scrollLeft=0;
+ for(const b of document.querySelectorAll('.sizes button'))b.setAttribute('aria-pressed',String(Number(b.textContent)===width));
+}
+function displaySource(){
+ const b=active.block;
+ const isHTML=b.type==='html';
+ if(!isHTML && mode==='html')mode='block';
+ for(const btn of document.querySelectorAll('[data-mode]')){
+   btn.hidden=!isHTML && btn.dataset.mode==='html';
+   btn.setAttribute('aria-pressed',String(mode===btn.dataset.mode));
+ }
+ let input=b;
+ if(mode==='request'){
+   input={requestId:crypto.randomUUID(),title:'标题',blocks:[b]};
+   if(!isHTML)input.assets=Object.fromEntries(b.pictures.map(k=>[k,{path:'./'+k+'.png'}]));
+ }
+ $('textarea').value=mode==='html'?b.html:JSON.stringify(input,null,2);
+ $('#tip').textContent=mode==='request'?'create_article 参数。新写入使用新 requestId。'+(isHTML?'':'相对路径供 CLI 参数文件使用，MCP 请换成绝对路径。'):mode==='html'?'可作为单个 HTML 区块的 html 字段。':'复制到 blocks 数组，或用于 update_article 的 block 参数。';
+}
+function choose(){
+ active=examples.find(e=>'#'+e.file.split('.')[0]===location.hash)||examples[0];
+ const html=active.block.type==='html';
+ for(const a of document.querySelectorAll('nav a')){
+   const here=a.hash==='#'+active.file.split('.')[0];
+   a.setAttribute('aria-current',String(here));
+   if(here){
+     const parent=a.parentElement;
+     parent.scrollLeft+=a.getBoundingClientRect().left-parent.getBoundingClientRect().left;
+   }
+ }
+ const n=document.createElement('span');n.className='number';n.textContent=active.number;
+ $('#name').replaceChildren(n,active.label);
+ $('#description').textContent=active.details;
+ $('#parameters').textContent=html?'内联 CSS 与文本均可编辑。可在「区块」和「HTML」间切换查看。':'pictures 控制图片顺序和数量，至少两张。可选 text 显示组图标题。示例图 a、b、c 位于技能包 assets 目录。';
+ $('#status').textContent=html?'HTML 由客户端清理后导入。行内样式请在微信保存重开后复核。':'正式组件 · 既有微信手机样稿实测通过。当前页为本机演示。';
+ $('#refs').textContent='assets/'+active.file;
+ preview();displaySource();
+}
+for(const btn of document.querySelectorAll('.sizes button'))btn.onclick=()=>{
+ width=Number(btn.textContent);
+ preview();
+};
+for(const btn of document.querySelectorAll('[data-mode]'))btn.onclick=()=>{mode=btn.dataset.mode;displaySource()};
+$('#reset').onclick=preview;
+$('#copy').onclick=async()=>{
+ const t=$('textarea');
+ try{
+   await navigator.clipboard.writeText(t.value);
+   $('#tip').textContent='已复制代码。';
+ }catch{
+   t.focus();t.select();
+   $('#tip').textContent='代码已选中，请使用 ⌘C 或 Ctrl+C 复制。';
+ }
+};
+window.addEventListener('hashchange',choose);
+window.addEventListener('resize',()=>{
+ const a=document.querySelector('nav a[aria-current=true]');
+ if(a)a.parentElement.scrollLeft+=a.getBoundingClientRect().left-a.parentElement.getBoundingClientRect().left;
+});
+choose();
+</script>
+</body></html>

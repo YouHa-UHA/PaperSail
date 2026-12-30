@@ -1,0 +1,29 @@
+{
+  "format": "papersail.style/1",
+  "name": "下班以后",
+  "style": {
+    "theme": "essay",
+    "color": "#9A4D36",
+    "size": 17,
+    "line": 2,
+    "gap": 18,
+    "inset": 16,
+    "indent": true,
+    "face": "song",
+    "classes": {
+      "h2": {
+        "rule": "framed",
+        "tracking": 3,
+        "size": 22
+      },
+      "quote": {
+        "rule": "plain",
+        "tracking": 1,
+        "size": 19
+      },
+      "image": {
+        "width": 94
+      }
+    }
+  }
+}

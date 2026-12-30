@@ -1,0 +1,13 @@
+{
+  "format": "papersail.style/1",
+  "name": "海岸观察课",
+  "style": {
+    "theme": "classic",
+    "color": "#245e83",
+    "size": 16,
+    "line": 1.85,
+    "gap": 14,
+    "inset": 12,
+    "indent": true
+  }
+}

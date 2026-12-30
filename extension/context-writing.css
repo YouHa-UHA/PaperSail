@@ -1,0 +1,146 @@
+/* Editor-only controls. They sit outside article markup, including exports. */
+#writingContext,#writingSlash {
+  position:fixed;
+  z-index:120;
+  border:1px solid #d7e3dc;
+  color:#243e36;
+  background:#fffefb;
+  border-radius:13px;
+  box-shadow:0 10px 32px #163c3020,0 2px 6px #213f3310;
+  -webkit-app-region:no-drag;
+  user-select:none;
+}
+#writingContext {
+  display:flex;align-items:center;gap:2px;padding:4px;
+  max-width:calc(100vw - 16px);
+}
+#writingContext i {height:18px;width:1px;background:#dfe4dd;margin:0 4px}
+#writingContext button {
+  width:clamp(24px,8vw,33px);height:32px;border-radius:8px;flex:0 1 auto;
+  padding:0;font-weight:600;
+}
+#writingContext button .icon {height:16px;width:16px;stroke-width:2}
+#writingContext button:hover {background:#e5f1eb;color:#126452}
+#writingContext button[aria-pressed=true] {background:#175447;color:#fffefb}
+#writingContext button[data-writing-action=highlight][aria-pressed=true] {background:#ffe49a;color:#674305}
+#writingSlash {width:min(256px,calc(100vw - 18px));padding:6px 5px}
+#writingSlash label {
+  display:flex;align-items:center;gap:9px;margin:0 5px 4px;
+  border-bottom:1px solid #e5eae6;color:#61746b;padding:0 4px 5px
+}
+#writingSlash input {
+  flex:1 1 0;width:0;min-width:0;font-size:13px;
+  background:none;border:0;border-radius:0;height:31px;
+  outline:none;box-shadow:none;color:#193a30;padding:0
+}
+#writingSlash input::placeholder {color:var(--muted)}
+#writingSlash kbd {
+  font:11px/17px system-ui,sans-serif;padding:0 4px;border-radius:5px;
+  color:#738579;background:#eef2ec;
+}
+#slashChoices {overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cad7cf transparent}
+#slashChoices button {
+  padding:0 10px;border-radius:7px;
+  display:flex;gap:11px;width:100%;justify-content:flex-start;height:35px;
+  font-size:13px;text-align:left;color:#274439;
+}
+#slashChoices button .icon {color:#698174;width:16px;height:16px}
+#slashChoices button[aria-selected=true] {background:#e3f1e9;color:#0e5f46;font-weight:600}
+#slashChoices button[aria-selected=true] .icon {color:#146750}
+#slashChoices span {flex:1}
+#slashChoices kbd {visibility:hidden;background:none;font-size:15px}
+#slashChoices button[aria-selected=true] kbd {visibility:visible;color:#357d64}
+#writingSlash p {padding:15px 7px;color:#98613e;font-size:12px}
+@media(max-width:350px){
+  #writingContext {gap:0}
+  #writingContext i {margin:0 2px}
+}
+#article:focus .focused .edit[data-placeholder="输入正文"]:has(> br.ProseMirror-trailingBreak:only-child)::before {
+  content:"输入正文，按 / 插入内容";
+  font-style:normal;letter-spacing:normal;font-size:min(1em,15px);
+}
+#writingSample {
+  position:fixed;
+  width:min(360px,calc(100vw - 16px));
+  background:#fffefa;
+  border:1px solid #dce4dd;
+  border-radius:13px;
+  box-shadow:0 10px 32px #163c301c,0 2px 6px #213f330d;
+  padding:12px 5px 8px;
+  pointer-events:none;
+  overflow:hidden;
+  color:#223e34;
+}
+#writingSample .ws-label {
+  padding:0 12px 10px;
+  color:#466859;font-weight:500;font-size:12px;
+  display:flex;align-items:center;gap:8px;
+}
+#writingSample .ws-label::before {
+  content:"";width:6px;height:6px;border-radius:50%;background:#df8055;
+}
+#writingSample .ws-example {
+  white-space:pre-wrap;overflow-wrap:anywhere;
+  max-height:min(160px,26vh);
+  overflow:hidden;
+}
+#writingSample .ws-example > :last-child {margin-bottom:2px !important}
+#writingContext #writingArrange {width:auto;gap:5px;padding:0 9px;color:#0d6551;font-size:13px}
+@media (max-width:450px) {
+  #writingContext #writingArrange {padding:0 4px}
+  #writingContext #writingArrange span {display:none}
+  #writingContext button {width:clamp(22px,7.6vw,31px)}
+}
+
+/* The popover is fixed while preview CSS changes the line's height. */
+#psHeadingBrush {
+  position:fixed; z-index:7; color:var(--green); background:#e5f3ed;
+  border:1px solid #cce6dc; padding:0; width:28px; height:28px;
+  border-radius:8px; box-shadow:0 2px 5px #173e3210;
+}
+#psHeadingBrush[aria-expanded=true],#psHeadingBrush:hover {background:#d4eee3;color:#026b53}
+#psHeadingBrush .icon {height:16px;width:16px}
+#psHeadingMenu {
+  position:fixed; z-index:119; background:white; border:1px solid #d9deda;
+  border-radius:11px; padding:10px; box-shadow:0 5px 20px #26363015,0 1px 4px #172c2413;
+  color:var(--ink); -webkit-app-region:no-drag;
+}
+#psHeadingMenu.ps-floating::before {
+  content:""; position:absolute; left:-8px; top:calc(var(--pointer) - 7px);
+  width:14px; height:14px; transform:rotate(-45deg);
+  background:white; border:solid #d9deda; border-width:1px 0 0 1px;
+}
+#psHeadingMenu strong {
+  display:block; font-weight:600; font-size:14px; padding:3px 9px 10px;
+  margin:0 3px 6px; border-bottom:1px solid var(--line);
+}
+#psHeadingMenu button {
+  width:100%; justify-content:flex-start; text-align:left;
+  font-size:16px; color:var(--heading-ink); padding:0 13px;
+  gap:8px; height:44px; font-weight:600;
+}
+#psHeadingMenu button span {overflow:hidden;text-overflow:ellipsis;min-width:0;line-height:1.5}
+#psHeadingMenu button .icon {margin-left:auto;color:var(--green);stroke-width:2.6}
+#psHeadingMenu button[aria-checked=true] {background:var(--green-soft)}
+#psHeadingMenu button:hover {background:#f1f6f3}
+#psHeadingMenu button[data-heading-style=side] span {border-left:3px solid var(--heading-tone); padding-left:9px}
+#psHeadingMenu button[data-heading-style=bookends] {justify-content:center}
+#psHeadingMenu button[data-heading-style=bookends]::before,
+#psHeadingMenu button[data-heading-style=bookends]::after {
+  content:"";width:18px;height:1px;background:var(--heading-tone);flex:none;
+}
+#psHeadingMenu button[data-heading-style=bookends] .icon {order:1}
+#psHeadingMenu.ps-narrow {padding:7px}
+#psHeadingMenu.ps-narrow button {font-size:14px;padding:0 6px;gap:5px;height:41px}
+#psHeadingMenu.ps-narrow button[data-heading-style=bookends]::before,
+#psHeadingMenu.ps-narrow button[data-heading-style=bookends]::after {width:11px}
+#psHeadingMenu button:focus:not(:focus-visible) {outline:none}
+#psHeadingMenu:has(button:hover) button:not(:hover):focus {outline:none}
+#article .block.focused:has(h2.edit,h3.edit)::before {
+  left:-4px;right:-4px;top:1px;bottom:4px;width:auto;
+  background:#cceadf45;mix-blend-mode:multiply;border-radius:6px;
+}
+#psHeadingMenu.ps-inline-picker {
+  position:relative; margin:13px 16px; width:auto; border-color:#cbdad5;
+  box-shadow:0 2px 9px #173e3210; z-index:auto;
+}

@@ -1,0 +1,30 @@
+{
+  "format": "papersail.style/1",
+  "name": "这一年，我们在岛上",
+  "style": {
+    "theme": "event",
+    "color": "#116859",
+    "size": 16,
+    "line": 1.85,
+    "gap": 16,
+    "inset": 12,
+    "indent": true,
+    "face": "sans",
+    "classes": {
+      "h2": {
+        "rule": "side",
+        "size": 21
+      },
+      "h3": {
+        "rule": "plain",
+        "tracking": 1
+      },
+      "quote": {
+        "rule": "tint"
+      },
+      "image": {
+        "radius": 10
+      }
+    }
+  }
+}

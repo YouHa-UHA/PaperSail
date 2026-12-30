@@ -1,0 +1,20 @@
+#article.ProseMirror {
+  position:relative;
+  white-space:pre-wrap;
+  overflow-wrap:break-word;
+  outline:none;
+  font-variant-ligatures:none;
+}
+#article .block[contenteditable=false] {white-space:normal}
+#article .edit:has(> br.ProseMirror-trailingBreak:only-child)::before {
+  content:attr(data-placeholder);
+  pointer-events:none;
+  position:absolute;
+  color:#a1a9a8;
+  font-weight:400;
+}
+#article .ProseMirror-selectednode {outline:2px solid var(--green);outline-offset:2px}
+#article .ProseMirror-separator {display:inline!important;border:none!important;margin:0!important;width:0!important;height:0!important}
+#article.ProseMirror-hideselection *::selection {background:transparent}
+#article.ProseMirror-hideselection {caret-color:transparent}
+.tools button[aria-pressed=true] {color:var(--green);background:#e2f2ec}
