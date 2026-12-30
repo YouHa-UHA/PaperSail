@@ -3,134 +3,224 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c1b33">
-  <meta name="description" content="纸帆是为公众号作者设计的开源图文编辑器。翻阅六篇样稿，在原文里试排小标题、调整引文留白，给横版和方形封面分别取景。">
+  <meta name="theme-color" content="#fbf9f4">
+  <meta name="description" content="纸帆是为公众号作者设计的开源图文编辑器。在本机写稿、排版、制作封面，再把图文带到微信公众号。支持 Windows 和 macOS。">
   <title>纸帆 PaperSail · 公众号图文编辑器</title>
   <link rel="icon" href="media/showcase/icon.png">
-  <link rel="stylesheet" href="glyphs.css">
-  <link rel="stylesheet" href="showcase.css">
-  <link rel="stylesheet" href="cover-demo.css">
-  <script defer src="showcase.js"></script>
-  <script defer src="cover-demo.js"></script>
+  <link rel="stylesheet" href="glyphs.css?v=ea312a6f14">
+  <link rel="stylesheet" href="showcase.css?v=18c6db0c94">
+  <link rel="stylesheet" href="cover-demo.css?v=a83531e323">
+  <link rel="stylesheet" href="product.css">
+  <link rel="stylesheet" href="islands.css">
+  <script>
+    // Links in the earlier edition of the site pointed at the reader on the homepage.
+    const oldLink = new URLSearchParams(location.search);
+    if (oldLink.has('issue') || oldLink.has('notes') || location.hash === '#issue') {
+      location.replace('journal.html' + location.search + location.hash);
+    }
+  </script>
+  <script defer src="product.js"></script>
+  <script defer src="islands.js"></script>
+  <script defer src="showcase.js?v=053ed824af"></script>
+  <script defer src="cover-demo.js?v=dd9a2fa36a"></script>
 </head>
 <body>
 <a class="skip" href="#type">跳至在线试排</a>
+<header id="top" class="site-head measure">
+  <a class="identity" href="#top"><img src="media/showcase/icon.png" width="44" height="44" alt="">纸帆 PaperSail</a>
+  <nav aria-label="主导航" id="main-nav">
+    <a href="#process">功能</a>
+    <a href="#samples">样刊</a>
+    <a href="#guide">使用指南</a>
+    <a class="source" href="https://github.com/YouHa-UHA/PaperSail">GitHub <i class="i ExternalLink"></i></a>
+  </nav>
+  <a class="head-install" href="#get"><i class="i Download"></i>下载纸帆</a>
+  <button id="menu" aria-controls="main-nav" aria-expanded="false">菜单 <i class="i ChevronDown"></i></button>
+</header>
 <main>
-  <section id="top" class="journal" aria-label="纸帆样刊">
-    <header class="mast">
-      <h1><a href="#top" class="identity"><img src="media/showcase/icon.png" alt="" width="48" height="48">纸帆 PaperSail</a><span>样刊</span><span class="sr">为公众号作者设计的开源图文编辑器</span></h1>
-      <nav aria-label="主页"><a href="#samples">全部样稿</a><a class="source" href="https://github.com/YouHa-UHA/PaperSail">GitHub <i class="i ExternalLink"></i></a><a href="#get">下载纸帆 <i class="i ArrowDown"></i></a></nav>
-    </header>
-    <div class="reader" role="region" aria-roledescription="样刊轮播" aria-label="六篇样稿，左右方向键可翻页" tabindex="0">
-      <div class="folio" id="issue">
-        <a id="read" class="spread" href="reading/last-ferry.html" aria-label="阅读《下班以后》全文">
-          <img id="painting" fetchpriority="high" width="1653" height="951" src="media/edition/last-ferry.jpg" alt="">
-          <div class="letterpress" aria-live="polite" aria-atomic="true">
-            <p id="folioTag">下班以后　 /　 第四期</p>
-            <h2 id="folioTitle">最后一班<br>船的声音</h2>
-            <blockquote id="folioQuote">那只旧录音笔里，<br>有一条可以闭着眼睛走完的回家路。</blockquote>
+  <section class="opening" aria-labelledby="title">
+    <h1 id="title"><span>纸帆<img class="gulls" src="media/product/gulls.webp" width="83" height="58" alt=""></span>
+      为微信公众号作者设计的<br>开源图文编辑器</h1>
+    <p>在本机写稿、排版、制作封面，<br>把图文带到微信公众号。</p>
+    <div class="calls">
+      <a class="install" href="#get"><i class="i Download"></i>下载纸帆</a>
+      <a href="#type">在线试排 <i class="i ArrowRight diagonal" aria-hidden="true"></i></a>
+    </div>
+    <small>Windows · macOS</small>
+    <div class="harbor">
+      <img src="media/product/hills.webp" alt="" class="hills" width="2172" height="724">
+      <button class="desktop-shot" data-zoom aria-label="放大查看纸帆创作工作台">
+        <img src="media/product/writing.webp" alt="在纸帆编辑《下班以后》，左侧是大纲，右侧可试排小标题" width="2176" height="1450" fetchpriority="high">
+      </button>
+    </div>
+  </section>
+  <section id="process" class="process" aria-labelledby="steps-title">
+    <div class="lead">
+      <p class="rubric">创作流程</p>
+      <h2 id="steps-title">从写下第一行，<br>到微信草稿。</h2>
+      <img src="media/product/flight.webp" alt="" width="410" height="105">
+    </div>
+    <div class="process-area">
+      <div class="steps">
+        <div class="step">
+          <button id="step-1" aria-expanded="false" aria-controls="info-1 shot-1"><em>01</em>写作</button>
+          <div class="info" id="info-1" hidden><p>粘贴手边的文稿，或从空白页开始。写得长了，点大纲就能回到某一节。</p><a href="reading/last-ferry.html">读这篇原稿 <i class="i ArrowRight diagonal" aria-hidden="true"></i></a></div>
+        </div>
+        <div class="step">
+          <button id="step-2" aria-expanded="false" aria-controls="info-2 shot-2"><em>02</em>排版</button>
+          <div class="info" id="info-2" hidden><p>在原文里挑一种小标题。可以只改这一处，也可以用到同级标题。</p><a href="#type">在线试排 <i class="i ArrowRight diagonal" aria-hidden="true"></i></a></div>
+        </div>
+        <div class="step">
+          <button id="step-3" aria-expanded="false" aria-controls="info-3 shot-3"><em>03</em>图片</button>
+          <div class="info" id="info-3" hidden><p>把几张图排成画册。调换照片的位置，图注也跟着走。</p><a href="reading/island.html">翻一翻画册 <i class="i ArrowRight diagonal" aria-hidden="true"></i></a></div>
+        </div>
+        <div class="step">
+          <button id="step-4" aria-expanded="true" aria-controls="info-4 shot-4"><em>04</em>封面</button>
+          <div class="info" id="info-4"><p>横版留住整片水面，方形把船留在画面里。</p><a href="#covers">试试取景 <i class="i ArrowRight diagonal" aria-hidden="true"></i></a></div>
+        </div>
+        <div class="step">
+          <button id="step-5" aria-expanded="false" aria-controls="info-5 shot-5"><em>05</em>微信</button>
+          <div class="info" id="info-5" hidden><p>确认填入图文后，在微信里保存草稿，发到手机上看一遍。</p><a href="#wechat">查看步骤 <i class="i ArrowRight diagonal" aria-hidden="true"></i></a></div>
+        </div>
+      </div>
+      <figure class="screens">
+        <button id="shot-1" data-zoom aria-label="放大查看写作界面" hidden><img loading="lazy" src="media/product/writing.webp" alt="一篇带大纲的本地稿件"></button>
+        <button id="shot-2" data-zoom aria-label="放大查看排版界面" hidden><img loading="lazy" src="media/product/layout.webp" alt="试排小标题，对照原稿与新排法"></button>
+        <button id="shot-3" data-zoom aria-label="放大查看图片界面" hidden><img loading="lazy" src="media/product/photos.webp" alt="编辑稿件中的图片和图注"></button>
+        <button id="shot-4" data-zoom aria-label="放大查看封面界面"><img loading="lazy" src="media/product/covers.webp" alt="给横版和方形封面分别取景"></button>
+        <button id="shot-5" data-zoom aria-label="放大查看微信界面" hidden><img loading="lazy" src="media/product/wechat.webp" alt="纸帆内置的微信草稿保存与预览指引"></button>
+        <figcaption>《下班以后》　/　第四期</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="samples" class="collection" aria-labelledby="journal-heading">
+    <div class="measure">
+      <div class="rule">
+        <h2 id="journal-heading">纸帆样刊</h2><span lang="en">PaperSail Journal</span>
+        <a href="journal.html">进入样刊馆 <i class="i ArrowRight diagonal" aria-hidden="true"></i></a>
+      </div>
+      <div class="special" id="special">
+        <div class="special-text">
+          <p class="folio-tag">互动特刊　 /　 岛屿手记</p>
+          <h3>八站环岛漫游</h3>
+          <p>从灯塔岬出发，沿着海风走到回声谷。</p>
+        </div>
+        <button id="fold" class="fold" aria-haspopup="dialog" aria-label="展开《八站环岛漫游》折页">
+          <span class="print" aria-hidden="true"><img draggable="false" src="media/product/coastline.webp" width="2126" height="740" alt=""></span>
+        </button>
+        <button class="unfold" id="unfold" aria-haspopup="dialog">展开图册 <i class="i ArrowRight"></i></button>
+      </div>
+      <h3 class="books-title">六篇样稿</h3>
+      <div class="books">
+        <a href="reading/last-ferry.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-last-ferry.jpg" alt=""><span>下班以后</span><small>人物手记</small></a>
+        <a href="reading/coast.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-coast.jpg" alt=""><span>海岸观察课</span><small>活动预告</small></a>
+        <a href="reading/island.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-island.jpg" alt=""><span>岛屿手记</span><small>双栏画册</small></a>
+        <a href="reading/annual.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-annual.jpg" alt=""><span>这一年，我们在岛上</span><small>年度回顾</small></a>
+        <a href="reading/lecture.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-lecture.jpg" alt=""><span>潮汐与城市</span><small>讲座预告</small></a>
+        <a href="reading/invitation.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-invitation.jpg" alt=""><span>一封邀请函</span><small>读书会短笺</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="studio" aria-label="在线试排" class="studio">
+    <div class="studio-head wrap">
+      <h2>在线试排</h2>
+      <div role="tablist" aria-label="试排内容">
+        <a role="tab" id="tab-type" href="#type" aria-controls="type" aria-selected="true">小标题</a>
+        <a role="tab" id="tab-pause" href="#pause" aria-controls="pause" aria-selected="false" tabindex="-1">引文</a>
+        <a role="tab" id="tab-covers" href="#covers" aria-controls="covers" aria-selected="false" tabindex="-1">双封面</a>
+        <a role="tab" id="tab-ai" href="#ai" aria-controls="ai" aria-selected="false" tabindex="-1">AI 协作</a>
+      </div>
+    </div>
+    <section class="try wrap" id="type" role="tabpanel" aria-labelledby="tab-type">
+      <div class="try-tools">
+        <p class="folio-tag">下班以后　/　第四期</p>
+        <h3 id="typeHeading">给小标题<br>换个样式。</h3>
+        <p>点一下喜欢的样式，看看它在原文里的样子。</p>
+        <div id="choices" role="group" aria-label="试排小标题">
+          <button data-look="plain" aria-pressed="false" title="素净"><span class="treatment plain">一条看不见的路</span><i class="i Check"></i></button>
+          <button data-look="side" aria-pressed="true" title="侧线"><span class="treatment side">一条看不见的路</span><i class="i Check"></i></button>
+          <button data-look="bookends" aria-pressed="false" title="居中短线"><span class="treatment bookends">一条看不见的路</span><i class="i Check"></i></button>
+        </div>
+        <div class="actions">
+          <button class="primary" id="apply">用于同级标题</button>
+          <a class="textlink" href="reading/last-ferry.html">阅读原文 <i class="i ExternalLink"></i></a>
+        </div>
+        <p class="status" id="lookStatus" aria-live="polite"></p>
+      </div>
+      <div class="proof">
+        <div class="toolbar" role="group" aria-label="试排工具">
+          <button id="undo" aria-label="撤销" title="撤销" disabled><i class="i Undo2"></i></button>
+          <button id="redo" aria-label="重做" title="重做" disabled><i class="i Redo2"></i></button>
+          <label class="which"><select aria-label="试排哪一节" id="chapter"><option value="0">第一节标题</option><option value="1">第二节标题</option></select><i class="i ChevronDown"></i></label>
+          <button id="weight" title="加粗或取消加粗" aria-label="加粗" aria-pressed="true"><i class="i Bold"></i></button>
+          <div class="font-control"><button id="smaller" title="减小字号" aria-label="减小字号"><i class="i Minus"></i></button>
+            <output id="size" aria-label="字号">22</output>
+            <button id="bigger" title="增大字号" aria-label="增大字号"><i class="i Plus"></i></button>
           </div>
-          <div class="pages"><span>01</span><span>单栏阅读 <i class="i ArrowRight"></i></span></div>
-        </a>
-        <nav class="annotations" aria-label="查看这一页的排版" id="notes" hidden>
-          <a href="#type" class="note n-title"><span>题头</span></a>
-          <a href="#pause" class="note n-quote"><span>引文</span></a>
-          <a href="#covers" class="note n-art"><span>取景</span></a>
-        </nav>
-        <a href="#type" class="mobile-try">在原文中试排 <i class="i ArrowRight"></i></a>
-        <aside class="margin-slip" id="slip" aria-label="排版手记" hidden>
-          <button type="button" id="closeSlip" aria-label="收起手记">×</button>
-          <p class="folio-tag" id="slipLabel"></p>
-          <p id="slipText" aria-live="polite"></p>
-          <a id="slipRead" href="reading/coast.html">读这篇样稿 <i class="i ArrowRight"></i></a>
-        </aside>
-      </div>
-      <div class="controls">
-        <div class="modes" role="group" aria-label="批注显示">
-          <button aria-pressed="true" aria-controls="notes" id="clean">成稿</button><span aria-hidden="true">/</span><button aria-pressed="false" id="annotated" aria-controls="notes">看排版</button>
+          <button id="compare" title="对照两处小标题" aria-label="对照两处小标题" aria-pressed="false"><i class="i Eye"></i></button>
+          <button id="reset" title="还原试排" aria-label="还原试排"><i class="i RotateCcw"></i></button>
         </div>
-        <div class="pager">
-          <button aria-label="上一篇" id="prev"><i class="i ArrowLeft"></i></button>
-          <span id="count">01 / 06</span>
-          <button aria-label="下一篇" id="next"><i class="i ArrowRight"></i></button>
+        <div class="proof-page">
+          <figure><img id="subject" src="media/showcase/harbor.jpg" width="1662" height="946" loading="lazy" alt="落日下，一艘小船驶过山脚"><figcaption>末班船开走时，码头才真正安静下来。</figcaption></figure>
+          <p id="excerpt">程晚把左耳的耳机递给我。先是有人把硬币投进铁盒的声音，接着是一声很短的汽笛，再接着，什么也听不见了。</p>
+          <div class="focus-heading"><span id="demoTitle" class="treatment side">一条看不见的路</span><button title="更换样式" aria-label="切换小标题样式" id="brush"><i class="i Pencil"></i></button></div>
+          <p id="continuation">白天，程晚在渡口售票。玻璃窗上贴着船班时间表，她从小孔里收过零钱，撕下纸票，告诉每个人往哪边走。</p>
+          <div id="versus" hidden><span class="treatment" id="otherTitle"></span><p id="otherText"></p></div>
         </div>
-        <a id="take" class="take" href="reading/last-ferry.html#style"><span>用这篇的版式</span><i class="i Download"></i></a>
       </div>
-      <p id="takeTip" role="status" class="take-tip" hidden></p>
+    </section>
+    <section class="pause" id="pause" role="tabpanel" aria-labelledby="tab-pause" hidden>
+      <div class="wrap">
+        <div class="pause-text">
+          <p class="folio-tag">排版手记　/　引文</p>
+          <h3 id="pauseHeading">一段空白的七秒</h3>
+          <p>程晚的录音里，留着七秒钟的空白。<br>写到纸上，两句话之间该空多少？</p>
+          <div class="ruler">
+            <label for="space">引文段后 <output id="gap" for="space">18 px</output></label>
+            <input type="range" id="space" min="0" max="60" step="1" value="18">
+            <button id="restoreGap" class="textlink">复位</button>
+          </div>
+        </div>
+        <div class="passage">
+          <p>程晚把左耳的耳机递给我。先是有人把硬币投进铁盒的声音，接着是一声很短的汽笛，再接着，什么也听不见了。</p>
+          <blockquote id="quote">“别摘，等一下。马上就到我家了。”</blockquote>
+          <p>第七秒，响起了一串清脆的撞击声。她说，那是母亲在阳台上收衣架。</p>
+        </div>
+      </div>
+    </section>
+    <section id="covers" role="tabpanel" aria-labelledby="tab-covers" hidden></section>
+    <section id="ai" class="collaborate wrap" role="tabpanel" aria-labelledby="tab-ai" hidden>
+      <div>
+        <p class="folio-tag">AI 协作　/　局部试排</p>
+        <h3>只改这一句。</h3>
+        <p>选中一句话，把排版的要求交给常用的 AI。</p>
+        <blockquote id="request">请把选中的这句居中，用小标题的赭色。保留原文，先给我看试排效果。</blockquote>
+        <button id="copy" class="textlink" aria-live="polite">复制这段话</button>
+        <a class="textlink" href="#ai-guide">怎样连接 AI <i class="i ArrowRight diagonal"></i></a>
+      </div>
+      <div class="collab-paper">
+        <div class="example-bar"><span>《下班以后》</span><span id="mode" role="status">原稿</span></div>
+        <div class="prose">
+          <p>离开时，程晚把那只绒球收进包里。</p>
+          <p id="line" contenteditable="plaintext-only" role="textbox" aria-label="可改写的示例句子" spellcheck="false">我们走过一段路，谁都没说话。</p>
+          <p>隔着半条街，衣架响了。</p>
+        </div>
+        <div class="example-actions">
+          <button id="showTrial" class="primary">查看试排</button>
+          <button id="adopt" class="primary" hidden>采用</button>
+          <button id="revert" class="textlink" hidden>还原</button>
+        </div>
+        <p>本页使用预设样式演示，未连接 AI。示例文字可改。</p>
+      </div>
+    </section>
+    <div class="export wrap">
+      <div><h3>带回纸帆</h3><p id="scope">用第一节的标题样式和这里的引文段距，试排自己的文章。</p></div>
+      <a href="reading/last-ferry.html#style" class="textlink" id="exportLook">下载试排版式 <i class="i Download"></i></a>
+      <p id="importHint" hidden role="status">在纸帆的稿件库选择「导入版式试排」，打开下载的 .style.json 文件。</p>
     </div>
   </section>
-  <div class="directory" id="type">
-    <nav class="wrap" aria-label="纸帆使用与下载">
-      <a class="identity" href="#top"><img src="media/showcase/icon.png" alt="" width="43" height="43">纸帆 PaperSail</a>
-      <a href="#type">试排</a><a href="#covers">封面</a><a href="#samples">样稿</a><a href="#guide">使用指南</a>
-      <a class="source" href="https://github.com/YouHa-UHA/PaperSail">GitHub <i class="i ExternalLink"></i></a>
-      <a class="nav-download" href="#get">下载纸帆</a>
-    </nav>
-  </div>
-  <section class="try wrap" aria-labelledby="typeHeading">
-    <div class="try-tools">
-      <p class="folio-tag">下班以后　/　第四期</p>
-      <h2 id="typeHeading">给小标题<br>换个样式。</h2>
-      <p>在原文中试排。选定样式后，只改这一处，也可以用到同级标题。</p>
-      <div id="choices" role="group" aria-label="试排小标题">
-        <button data-look="plain" aria-pressed="false" title="素净"><span class="treatment plain">一条看不见的路</span><i class="i Check"></i></button>
-        <button data-look="side" aria-pressed="true" title="侧线"><span class="treatment side">一条看不见的路</span><i class="i Check"></i></button>
-        <button data-look="bookends" aria-pressed="false" title="居中短线"><span class="treatment bookends">一条看不见的路</span><i class="i Check"></i></button>
-      </div>
-      <div class="actions">
-        <button class="primary" id="apply">用于同级标题</button>
-        <a class="textlink" href="reading/last-ferry.html">阅读原文 <i class="i ExternalLink"></i></a>
-      </div>
-      <p class="status" id="lookStatus" aria-live="polite"></p>
-    </div>
-    <div class="proof">
-      <div class="toolbar" role="group" aria-label="试排工具">
-        <button id="undo" aria-label="撤销" title="撤销" disabled><i class="i Undo2"></i></button>
-        <button id="redo" aria-label="重做" title="重做" disabled><i class="i Redo2"></i></button>
-        <label class="which"><select aria-label="试排哪一节" id="chapter"><option value="0">第一节标题</option><option value="1">第二节标题</option></select><i class="i ChevronDown"></i></label>
-        <button id="weight" title="加粗或取消加粗" aria-label="加粗" aria-pressed="true"><i class="i Bold"></i></button>
-        <div class="font-control"><button id="smaller" title="减小字号" aria-label="减小字号"><i class="i Minus"></i></button>
-          <output id="size" aria-label="字号">22</output>
-          <button id="bigger" title="增大字号" aria-label="增大字号"><i class="i Plus"></i></button>
-        </div>
-        <button id="compare" title="对照两处小标题" aria-label="对照两处小标题" aria-pressed="false"><i class="i Eye"></i></button>
-        <button id="reset" title="还原试排" aria-label="还原试排"><i class="i RotateCcw"></i></button>
-      </div>
-      <div class="proof-page">
-        <figure><img id="subject" src="media/showcase/harbor.jpg" width="1662" height="946" loading="lazy" alt="落日下，一艘小船驶过山脚"><figcaption>末班船开走时，码头才真正安静下来。</figcaption></figure>
-        <p id="excerpt">程晚把左耳的耳机递给我。先是有人把硬币投进铁盒的声音，接着是一声很短的汽笛，再接着，什么也听不见了。</p>
-        <div class="focus-heading"><span id="demoTitle" class="treatment side">一条看不见的路</span><button title="更换样式" aria-label="切换小标题样式" id="brush"><i class="i Pencil"></i></button></div>
-        <p id="continuation">白天，程晚在渡口售票。玻璃窗上贴着船班时间表，她从小孔里收过零钱，撕下纸票，告诉每个人往哪边走。</p>
-        <div id="versus" hidden><span class="treatment" id="otherTitle"></span><p id="otherText"></p></div>
-      </div>
-    </div>
-  </section>
-  <div class="imprint wrap"><span>纸帆 3.0　 为公众号作者设计的开源图文编辑器</span><span>Windows 11　 /　 macOS</span></div>
-  <section class="pause" id="pause" aria-labelledby="pauseHeading">
-    <div class="wrap">
-      <div class="pause-text">
-        <p class="folio-tag">排版手记　/　引文</p>
-        <h2 id="pauseHeading">一段空白的七秒</h2>
-        <p>程晚的录音里，留着七秒钟的空白。<br>写到纸上，两句话之间该空多少？</p>
-        <div class="ruler">
-          <label for="space">引文段后 <output id="gap" for="space">18 px</output></label>
-          <input type="range" id="space" min="0" max="60" step="1" value="18">
-          <button id="restoreGap" class="textlink">复位</button>
-        </div>
-      </div>
-      <div class="passage">
-        <p>程晚把左耳的耳机递给我。先是有人把硬币投进铁盒的声音，接着是一声很短的汽笛，再接着，什么也听不见了。</p>
-        <blockquote id="quote">“别摘，等一下。马上就到我家了。”</blockquote>
-        <p>第七秒，响起了一串清脆的撞击声。她说，那是母亲在阳台上收衣架。</p>
-      </div>
-      <div class="export">
-        <div><h3>带回纸帆</h3><p id="scope">用第一节的标题样式和这里的引文段距，试排自己的文章。</p></div>
-        <a href="reading/last-ferry.html#style" class="textlink" id="exportLook">下载试排版式 <i class="i Download"></i></a>
-        <p id="importHint" hidden role="status">在纸帆的稿件库选择「导入版式试排」，打开下载的 .style.json 文件。</p>
-      </div>
-    </div>
-  </section>
-  <section id="covers" aria-label="横版与方形封面"></section>
   <section id="series" class="series">
     <div class="wrap">
       <div class="series-text">
@@ -146,23 +236,12 @@
       </div>
     </div>
   </section>
-  <section id="samples" class="shelf">
-    <div class="wrap">
-      <h2>翻一翻样稿</h2>
-      <p>点开封面就能读。每篇的末尾都附有一份版式，可以带进纸帆，用自己的文章试排。</p>
-      <div class="books">
-        <a href="reading/last-ferry.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-last-ferry.jpg" alt=""><span>下班以后</span><small>人物手记</small></a>
-        <a href="reading/coast.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-coast.jpg" alt=""><span>海岸观察课</span><small>活动预告</small></a>
-        <a href="reading/island.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-island.jpg" alt=""><span>岛屿手记</span><small>双栏画册</small></a>
-        <a href="reading/annual.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-annual.jpg" alt=""><span>这一年，我们在岛上</span><small>年度回顾</small></a>
-        <a href="reading/lecture.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-lecture.jpg" alt=""><span>潮汐与城市</span><small>讲座预告</small></a>
-        <a href="reading/invitation.html"><img width="420" height="420" loading="lazy" src="media/showcase/issue-invitation.jpg" alt=""><span>一封邀请函</span><small>读书会短笺</small></a>
-      </div>
-    </div>
-  </section>
-
   <section id="guide" class="guide wrap">
-    <h2>写第一篇推文</h2>
+    <div class="help-title">
+      <p class="rubric">使用指南</p>
+      <h2>写第一篇推文</h2>
+      <a href="https://github.com/YouHa-UHA/PaperSail/blob/main/docs/start.md" class="textlink">图文教程 <i class="i ArrowRight diagonal" aria-hidden="true"></i></a>
+    </div>
     <div>
       <details open><summary>手里已经有一篇稿，怎么开始？</summary>
         <p>在稿件库新建推文，选「粘贴文稿」。点一下小标题，再点行尾的小画笔，在原文里挑样式。想从头写，输入文章标题后按回车就能落笔。</p>
@@ -171,18 +250,18 @@
       <details><summary>怎样把常用的一段做成组件？</summary>
         <p>以每期末尾的作者简介为例。在「插入」里选「存为组件」，指定这几段图文的起止位置，给组件取个名字。下一期就能从「我的组件」里找到它，换上新的照片和文字。</p>
       </details>
-      <details><summary>想让 AI 试排一段引文？</summary>
-        <p>在「AI 连接」中配置常用工具。连好后，在纸帆里选中引文，试着把这句话发给它。</p>
-        <blockquote id="request">保留引文原句，字号比正文小一号，段前、段后各留一行。请先给我看试排效果。</blockquote>
-        <button id="copy" class="under" aria-live="polite">复制这段话</button>
-        <p>选区是这次要改的地方。授权后，工具可以访问整个本机稿件库，也可能把内容发送给模型服务。请只连接信任的工具。</p>
+      <details id="ai-guide"><summary>怎样和常用的 AI 一起改稿？</summary>
+        <p>在「AI 连接」里配置你信任的工具。纸帆提供 MCP、命令行与技能包。选中一段文字，请它提交一次局部试排。回到纸帆，和原稿对照后再采用。</p>
+        <p>授权范围是整个本机稿件库。选区只用来指明要改的地方。工具可能把内容发送给模型服务。</p>
+        <p><a class="textlink" href="https://github.com/YouHa-UHA/PaperSail/blob/main/docs/ai.md">连接指南</a>　<a href="https://github.com/YouHa-UHA/PaperSail/tree/main/skills/papersail-editor">技能包</a>　<a href="#ai">局部试排演示</a></p>
       </details>
-      <details><summary>怎样把稿件带到微信公众号？</summary>
+      <details id="wechat"><summary>怎样把稿件带到微信公众号？</summary>
         <p>选择「带本稿去微信」，在内置浏览器登录。核对公众号和要填入的那篇图文，确认后，纸帆会上传配图并尝试填入内容。</p>
         <p>请亲自在微信里保存草稿、重新打开，再用手机核对图片、封面和互动效果。微信编辑器可能改变部分样式。最后一步发布由你在微信里完成。</p>
       </details>
     </div>
   </section>
+</main>
   <footer id="get">
     <div class="wrap">
       <div class="download-info">
@@ -199,14 +278,40 @@
       <div class="fine"><span>© 2026 YouHa-UHA</span><a href="https://github.com/YouHa-UHA/PaperSail">GitHub</a><a href="https://github.com/YouHa-UHA/PaperSail/blob/main/ASSETS.md">代码与素材许可</a><a href="#top">回到卷首 <i class="i ArrowUp"></i></a></div>
     </div>
   </footer>
-</main>
+
+<dialog id="detail" aria-label="放大查看界面">
+  <button class="close-detail" aria-label="关闭大图" autofocus><i class="i X"></i></button>
+  <img id="enlarged" alt="">
+</dialog>
+<dialog id="album" aria-label="岛屿手记，八站环岛漫游">
+  <div class="album-wrap">
+    <div class="album-header">
+      <h2>八站环岛漫游</h2>
+      <button id="refold" autofocus>收起图册 <i class="i X"></i></button>
+    </div>
+    <div class="album-main">
+      <div id="leaves">
+        <div class="print map-print" aria-hidden="true"></div>
+        <div id="station" hidden>
+          <img id="plate" alt="">
+          <button id="art" aria-label="看本站下一张插画"><img id="postcard" alt=""></button>
+        </div>
+      </div>
+      <div class="legend">
+        <button id="back" aria-label="上一站"><i class="i ArrowLeft"></i></button>
+        <div class="impression" aria-live="polite" aria-atomic="true">
+          <b id="place">环岛全景</b>
+          <p id="sentence">沿着海岸走一圈，翻看八站的三十九幅画。</p>
+        </div>
+        <button id="forth" aria-label="下一站"><i class="i ArrowRight"></i></button>
+      </div>
+      <div id="frames" role="group" aria-label="本站插画"></div>
+    </div>
+    <div id="route" role="group" aria-label="按站翻阅"></div>
+  </div>
+</dialog>
 <script id="sampleStyles" type="application/json">{
-  "annual": "{\n  \"format\": \"papersail.style/1\",\n  \"name\": \"这一年，我们在岛上\",\n  \"style\": {\n    \"theme\": \"event\",\n    \"color\": \"#116859\",\n    \"size\": 16,\n    \"line\": 1.85,\n    \"gap\": 16,\n    \"inset\": 12,\n    \"indent\": true,\n    \"face\": \"sans\",\n    \"classes\": {\n      \"h2\": {\n        \"rule\": \"side\",\n        \"size\": 21\n      },\n      \"h3\": {\n        \"rule\": \"plain\",\n        \"tracking\": 1\n      },\n      \"quote\": {\n        \"rule\": \"tint\"\n      },\n      \"image\": {\n        \"radius\": 10\n      }\n    }\n  }\n}\n",
-  "coast": "{\n  \"format\": \"papersail.style/1\",\n  \"name\": \"海岸观察课\",\n  \"style\": {\n    \"theme\": \"classic\",\n    \"color\": \"#245e83\",\n    \"size\": 16,\n    \"line\": 1.85,\n    \"gap\": 14,\n    \"inset\": 12,\n    \"indent\": true\n  }\n}\n",
-  "invitation": "{\n  \"format\": \"papersail.style/1\",\n  \"name\": \"一封邀请函\",\n  \"style\": {\n    \"theme\": \"essay\",\n    \"color\": \"#365C56\",\n    \"size\": 17,\n    \"line\": 2.1,\n    \"gap\": 18,\n    \"inset\": 20,\n    \"indent\": false,\n    \"face\": \"song\",\n    \"classes\": {\n      \"h2\": {\n        \"rule\": \"plain\",\n        \"face\": \"song\",\n        \"weight\": 600,\n        \"size\": 21\n      },\n      \"quote\": {\n        \"face\": \"song\",\n        \"rule\": \"side\",\n        \"size\": 16\n      }\n    }\n  }\n}\n",
-  "island": "{\n  \"format\": \"papersail.style/1\",\n  \"name\": \"岛屿手记\",\n  \"style\": {\n    \"theme\": \"event\",\n    \"color\": \"#9A482F\",\n    \"size\": 16,\n    \"line\": 1.85,\n    \"gap\": 16,\n    \"inset\": 12,\n    \"indent\": false,\n    \"face\": \"sans\",\n    \"classes\": {\n      \"h2\": {\n        \"rule\": \"side\",\n        \"weight\": 600,\n        \"before\": 22,\n        \"size\": 20\n      },\n      \"image\": {\n        \"gap\": 8,\n        \"radius\": 3\n      },\n      \"quote\": {\n        \"rule\": \"plain\",\n        \"face\": \"song\",\n        \"size\": 18\n      }\n    }\n  }\n}\n",
-  "last-ferry": "{\n  \"format\": \"papersail.style/1\",\n  \"name\": \"下班以后\",\n  \"style\": {\n    \"theme\": \"essay\",\n    \"color\": \"#9A4D36\",\n    \"size\": 17,\n    \"line\": 2,\n    \"gap\": 18,\n    \"inset\": 16,\n    \"indent\": true,\n    \"face\": \"song\",\n    \"classes\": {\n      \"h2\": {\n        \"rule\": \"framed\",\n        \"tracking\": 3,\n        \"size\": 22\n      },\n      \"quote\": {\n        \"rule\": \"plain\",\n        \"tracking\": 1,\n        \"size\": 19\n      },\n      \"image\": {\n        \"width\": 94\n      }\n    }\n  }\n}\n",
-  "lecture": "{\n  \"format\": \"papersail.style/1\",\n  \"name\": \"潮汐与城市\",\n  \"style\": {\n    \"theme\": \"classic\",\n    \"color\": \"#127660\",\n    \"size\": 16,\n    \"line\": 1.85,\n    \"gap\": 14,\n    \"inset\": 12,\n    \"indent\": true\n  }\n}\n"
+  "last-ferry": "{\n  \"format\": \"papersail.style/1\",\n  \"name\": \"下班以后\",\n  \"style\": {\n    \"theme\": \"essay\",\n    \"color\": \"#9A4D36\",\n    \"size\": 17,\n    \"line\": 2,\n    \"gap\": 18,\n    \"inset\": 16,\n    \"indent\": true,\n    \"face\": \"song\",\n    \"classes\": {\n      \"h2\": {\n        \"rule\": \"framed\",\n        \"tracking\": 3,\n        \"size\": 22\n      },\n      \"quote\": {\n        \"rule\": \"plain\",\n        \"tracking\": 1,\n        \"size\": 19\n      },\n      \"image\": {\n        \"width\": 94\n      }\n    }\n  }\n}\n"
 }</script>
 </body>
 </html>
