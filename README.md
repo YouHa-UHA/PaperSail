@@ -13,11 +13,11 @@
   &nbsp;<a href="docs/start.md">使&#8288;用&#8288;指&#8288;南</a>&nbsp;·&nbsp;<a href="README_EN.md" lang="en">English</a>
 </p>
 
-<p align="center"><sub>Windows 11 x64 · macOS 13+（Apple 芯片）<br>Windows 版未签名，Mac 版未公证。<a href="docs/install.md">安装与校验</a></sub></p>
+<p align="center"><sub>Windows 11 x64 · macOS 13+（Apple 芯片）<br>Windows 版未签名，Mac 版未公证。<a href="docs/install.md">安&#8288;装&#8288;校&#8288;验</a></sub></p>
 
 <p align="center"><img width="100%" alt="✦" src="docs/media/github/divider.png"></p>
 
-## 一本杂志读久了，有时只看题头，<br>就知道翻到了哪一栏。
+## 一本杂志读久了，<br>有时只看题头，<br>就知道翻到了哪一栏。
 
 做纸帆时，我们也在意这种熟悉感。
 
@@ -105,7 +105,7 @@
 
 ## 获取纸帆
 
-[下载最新稳定版](https://github.com/YouHa-UHA/PaperSail/releases/latest)　·　[核对安装包](docs/install.md)　·　[检查更新](docs/updates.md)　·　[版本变化](CHANGELOG.md)
+[下载稳定版](https://github.com/YouHa-UHA/PaperSail/releases/latest) · [核对安装包](docs/install.md) · [检查更新](docs/updates.md) · [版本变化](CHANGELOG.md)
 
 - **Windows 11 x64**　下载以 `Setup-x64.exe` 结尾的文件。3.0.0 安装程序未签名，系统可能提示「未知发布者」。
 - **Apple 芯片 Mac**　需要 macOS 13 或更高版本。下载以 `Mac-arm64.zip` 结尾的文件。3.0.0 未经 Apple 公证，首次打开可能被拦截。
