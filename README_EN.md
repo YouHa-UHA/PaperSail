@@ -1,15 +1,20 @@
+<p>
 <picture>
   <source media="(max-width: 560px)" srcset="docs/media/github/front-mobile-en.jpg">
-  <img src="docs/media/github/front-en.jpg" alt="PaperSail, an open-source editor for WeChat authors. From After Work, issue 04.">
+  <img src="docs/media/github/front-en.jpg" alt="PaperSail, an open-source editor for WeChat authors. “Somewhere on that old recorder is a route home I could walk with my eyes closed.” From After Work, issue 04.">
 </picture>
+</p>
 
-[中文](README.md)　·　[First article](docs/start.md)　·　[Six sample layouts](examples/README.md)　·　[Build from source](docs/build.md)
+[中文](README.md) · [Quick start](docs/start.md) · [Samples](examples/README.md) · [Build](docs/build.md)
 
 **PaperSail 3.0** is a desktop editor for WeChat Official Accounts on Windows 11 x64 and Apple Silicon Macs. Drafts stay on your computer. You can write and design offline without an account. The interface and the linked guides are in Simplified Chinese.
 
 [GitHub Releases](https://github.com/YouHa-UHA/PaperSail/releases) · [Installation and file checks](docs/install.md)
 
-Choose the file ending in `Setup-x64.exe` for Windows or `Mac-arm64.zip` for Apple Silicon. **The Mac build is ad hoc signed and has no Apple notarization. macOS may block it on first launch.** Check the source and SHA-256 before opening. Keep your current app until you have opened the new version successfully. [Apple’s guidance](https://support.apple.com/en-us/102445)
+- **Windows 11 x64**　Choose the file ending in `Setup-x64.exe`. The 3.0.0 installer is unsigned. Windows may warn about an unknown publisher or block installation.
+- **Apple Silicon, macOS 13 or later**　Choose the file ending in `Mac-arm64.zip`. The 3.0.0 build uses an ad hoc signature and has no Apple notarization. macOS may block the first launch.
+
+Check the source and SHA-256 before opening. Keep your current app until you have opened the new version successfully. [Apple’s guidance](https://support.apple.com/en-us/102445)
 
 PaperSail checks GitHub Releases once a day unless you turn this off in Settings. Downloads start only when you ask.
 
@@ -71,6 +76,6 @@ Open `docs/index.html` in a browser to read the six Chinese sample articles offl
 
 ## Licensing
 
-Original code and technical documentation use [Apache-2.0](LICENSE). The six style presets use CC0 1.0. Sample text and artwork use CC BY 4.0. Branding and demo captures have separate terms. Using PaperSail does not change ownership of your work.
+Original code and technical documentation use [Apache-2.0](LICENSE). The six style presets use CC0 1.0. Sample text and artwork use CC BY 4.0. Branding, homepage artwork and demo captures have separate terms. Using PaperSail does not change ownership of your work.
 
 [Asset terms and credits](ASSETS.md) · [Project notice](NOTICE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

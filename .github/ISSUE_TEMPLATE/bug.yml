@@ -7,20 +7,20 @@ body:
   - type: input
     id: system
     attributes:
-      label: 纸帆版本、macOS 版本与处理器
+      label: 纸帆版本、操作系统版本与处理器架构
     validations:
       required: true
   - type: dropdown
     id: surface
     attributes:
       label: 在哪里遇到
-      options: [稿件库, 正文与版式, 图片与封面, 导入导出, AI 连接, 微信编辑页, 草稿重开, 手机预览, 安装或其他]
+      options: [稿件库, 正文与版式, 图片与封面, 导入导出, AI 连接, 微信编辑页, 草稿重开, 手机预览, 安装与更新, 其他]
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: 从哪篇示例开始，依次做了什么
+      label: 怎样重现这个问题？如用到样稿，请写明篇名
     validations:
       required: true
   - type: textarea

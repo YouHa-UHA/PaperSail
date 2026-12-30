@@ -1,6 +1,9 @@
 name: 改进建议
 description: 描述想更方便完成的一件事
 body:
+  - type: markdown
+    attributes:
+      value: 如需举例，请使用虚构样稿。截图前请遮住账号、二维码和后台网址。
   - type: textarea
     id: intent
     attributes:

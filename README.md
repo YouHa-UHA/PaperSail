@@ -1,15 +1,18 @@
+<p>
 <picture>
   <source media="(max-width: 560px)" srcset="docs/media/github/front-mobile.jpg">
   <img src="docs/media/github/front.jpg" alt="纸帆 PaperSail，为公众号作者设计的开源图文编辑器。那只旧录音笔里，有一条可以闭着眼睛走完的回家路。选自《下班以后》第四期。">
 </picture>
+</p>
 
-[下载与安装](docs/install.md)　·　[初次使用](docs/start.md)　·　[六篇样稿与版式](examples/README.md)　·　[连接 AI](docs/ai.md)　·　[English](README_EN.md)
+[初次使用](docs/start.md) · [样稿与版式](examples/README.md) · [连接 AI](docs/ai.md) · [English](README_EN.md)
 
-**纸帆 3.0** 适用于 Windows 11 x64 和 Apple 芯片 Mac。稿件保存在本机，写作和排版无需登录。
+**纸帆 3.0** 是一款为微信公众号作者设计的桌面编辑器。稿件保存在本机，写作和排版无需登录。
 
-[在 GitHub Releases 获取纸帆](https://github.com/YouHa-UHA/PaperSail/releases)　·　[在纸帆里检查更新](docs/updates.md)
+[下载纸帆](https://github.com/YouHa-UHA/PaperSail/releases)　·　[核对安装包](docs/install.md)　·　[检查更新](docs/updates.md)
 
-Windows 请选择 `Setup-x64.exe` 结尾的文件。Mac 请选择 `Mac-arm64.zip` 结尾的文件。**Mac 版未经 Apple 公证，首次打开可能被系统拦截。** 请先阅读[安装说明](docs/install.md)。
+- **Windows 11 x64**　下载以 `Setup-x64.exe` 结尾的文件。3.0.0 安装程序未签名，系统可能提示「未知发布者」。
+- **Apple 芯片 Mac**　需要 macOS 13 或更高版本。下载以 `Mac-arm64.zip` 结尾的文件。3.0.0 未经 Apple 公证，首次打开可能被拦截。
 
 ## 关于纸帆
 
@@ -81,6 +84,6 @@ Windows 请选择 `Setup-x64.exe` 结尾的文件。Mac 请选择 `Mac-arm64.zip
 
 ## 许可与素材
 
-自有代码与技术文档采用 [Apache-2.0](LICENSE)，六份纯版式采用 CC0 1.0，样稿文字与插画采用 CC BY 4.0。品牌标识与演示图另有说明。使用纸帆不改变你自己作品的权利归属。
+自有代码与技术文档采用 [Apache-2.0](LICENSE)，六份纯版式采用 CC0 1.0，样稿文字与插画采用 CC BY 4.0。品牌标识、首页卷首图和演示截图的使用范围见下方说明。使用纸帆不改变你自己作品的权利归属。
 
 [素材范围及署名示例](ASSETS.md) · [项目声明](NOTICE) · [第三方声明](THIRD_PARTY_NOTICES.md)
