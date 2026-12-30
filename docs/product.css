@@ -94,6 +94,8 @@
 .help-title a{display:inline-flex;align-items:center;gap:6px}
 .guide details{scroll-margin-top:32px}
 #get .download-info h2{font-family:Georgia,var(--serif)}
+.downloads .releases{display:inline-flex;align-items:center;min-height:42px}
+.downloads .releases:hover{opacity:.82}
 /* Size the illustrated marks independently of the type. */
 @media(min-width:841px){
   .site-head img{width:calc(clamp(23px,1.95vw,27px) * 1.48)}

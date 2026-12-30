@@ -35,4 +35,15 @@ npm run check:release
 - 正式版发布后如需修正程序，请用下一个版本和新标签。不要移动旧标签、替换旧安装包或把另一提交的产物挂到旧版本。更新清单应按系统、架构和通道选择匹配的文件。
 - 发行前核对授权、第三方声明、安装来源、更新回退、签名情况、版本号和校验值。只在项目负责人允许的范围内发布。发布失败先暂停有问题的更新渠道，保留可用旧版本和用户资料，验证修复后再发新版。
 
+### 同步官网和中英文 README 的下载入口
+
+两个安装包都已公开且可匿名下载后，在仓库根目录执行下列命令。把示例路径换成本次发布的签名清单路径。工具会用桌面端的公钥验签，按版本号排序，更新两份 README 和官网，保留旧版直链。只写本地文件。
+
+```sh
+node tools/site-downloads.cjs --add /path/to/papersail-update.json
+node tools/site-downloads.cjs
+```
+
+第二条命令只检查中英文 README、官网首页和样刊馆的下载入口是否与 `tools/site-versions.json` 一致，不访问网络。提交前另行核对附件下载、系统要求、签名与公证提示。若要撤下某一版，先从版本表删除该项，再用仍在发布的最新稳定版清单生成一次。
+
 操作参考见 [GitHub 分支协作](https://docs.github.com/en/get-started/using-github/github-flow) 和 [管理发行版](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)。

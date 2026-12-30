@@ -112,6 +112,9 @@
   el('space').oninput=setSpace;
   el('restoreGap').onclick=()=>{el('space').value='18';setSpace()};
   el('exportLook').onclick=()=>{el('importHint').hidden=false};
+  // A shared preview link can select a style for the first heading.
+  const preset = new URLSearchParams(location.search).get('look');
+  if (variants.some(button => button.dataset.look === preset)) pair[0].rule = preset;
   redraw();setSpace();
   el('copy').onclick=async()=>{
     try{
